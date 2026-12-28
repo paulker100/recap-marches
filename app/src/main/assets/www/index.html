@@ -59,25 +59,23 @@ nav [aria-current]{color:var(--ink);font-weight:700;border-color:var(--ink)}
 <div id="resume" style="padding-top:16px"></div>
 <h2>Ajouter un actif</h2>
 <form class="card" id="form"><label for="nom" style="margin-top:0">Actif (action, ETF, crypto…)</label><input id="nom" list="noms" autocomplete="off" placeholder="Ex. Bitcoin, LVMH, S&amp;P 500"><datalist id="noms"></datalist>
-<label for="montant">Montant actuel en euros (facultatif)</label><input id="montant" inputmode="decimal" autocomplete="off" placeholder="Ex. 250">
 <p id="err" class="baisse" role="alert" hidden style="margin-top:8px"></p><div class="two"><button class="btn p">Ajouter</button></div></form>
 <div id="infos"></div>
-<details class="card" style="margin-top:28px"><summary><h3>Sauvegarder ou changer de téléphone</h3><p class="mut">Ton portefeuille reste uniquement sur cet appareil. Personne d'autre ne le voit.</p></summary><div class="det"><p>Copie ce code et garde-le. Colle-le sur un autre appareil pour retrouver tes actifs.</p><textarea id="code" aria-label="Code de sauvegarde" spellcheck="false"></textarea><div class="two"><button class="btn" id="copier">Copier mon code</button><button class="btn" id="charger">Charger le code collé</button></div></div></details>
+<details class="card" style="margin-top:28px"><summary><h3>Sauvegarder ou changer de téléphone</h3><p class="mut">Ta liste reste uniquement sur cet appareil. Personne d'autre ne le voit.</p></summary><div class="det"><p>Copie ce code et garde-le. Colle-le sur un autre appareil pour retrouver tes actifs.</p><textarea id="code" aria-label="Code de sauvegarde" spellcheck="false"></textarea><div class="two"><button class="btn" id="copier">Copier mon code</button><button class="btn" id="charger">Charger le code collé</button></div></div></details>
 </section>
 
-<section id="v-dec" hidden><div class="chips" id="f-dec"></div><input id="q" type="search" placeholder="Chercher un actif" aria-label="Chercher un actif"><p class="mut" style="margin:12px 0">Actifs absents de ton portefeuille, les plus cités dans les infos d'abord. Information générale, pas un conseil personnalisé.</p><div id="dec"></div></section>
+<section id="v-dec" hidden><div class="chips" id="f-dec"></div><input id="q" type="search" placeholder="Chercher un actif" aria-label="Chercher un actif"><p class="mut" style="margin:12px 0">Actifs absents de ta liste, les plus cités dans les infos d'abord. Information générale, pas un conseil personnalisé.</p><div id="dec"></div></section>
 
 <section id="v-suivi" hidden><h2>Projets annoncés</h2><div id="suivi"></div><h2>Prochaines dates</h2><div class="card" id="cal"></div>
 <h2>Bilan des prévisions</h2><div class="card"><p id="score" style="margin-bottom:10px"></p><table><thead><tr><th>Actif<th>Prévu<th>Séance +1<th>Jour +7</tr></thead><tbody id="bilan"></tbody></table></div></section>
 </main>
 <div id="toast" role="status" hidden><span></span><button class="lk" style="padding:0">Annuler</button></div>
 <div id="def" role="status" hidden><p></p><button class="lk">Fermer</button></div>
-<nav aria-label="Onglets"><a href="#jour">Aujourd'hui</a><a href="#portefeuille">Portefeuille</a><a href="#decouvrir">Découvrir</a><a href="#suivi-projets">À surveiller</a></nav>
+<nav aria-label="Onglets"><a href="#jour">Aujourd'hui</a><a href="#mes-actifs">Mes actifs</a><a href="#decouvrir">Découvrir</a><a href="#suivi-projets">À surveiller</a></nav>
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/ (?=[$€%:;?!»])/g,'\u00a0').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S={hausse:['↗','Positif'],baisse:['↘','Négatif'],incertain:['→','Incertain']},k=s=>S[s]?s:'incertain';
 const day=(d,o={day:'numeric',month:'short'})=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',o);
-const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:n<100?2:0});
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const pct=v=>typeof v==='number'?`<span class="${v>0?'hausse':v<0?'baisse':'incertain'}">${v>0?'+':v<0?'−':''}${Math.abs(v).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})} %</span>`:'';
 const LEX={"ETF": "Un fonds coté en Bourse qui regroupe beaucoup d'actifs. En acheter une part revient à en acheter un petit morceau de chacun.", "PCE": "Mesure de l'inflation aux États-Unis, la préférée de la banque centrale américaine. Si elle est trop haute, les taux peuvent monter.", "CPI": "Indice des prix à la consommation aux États-Unis : il mesure la hausse du coût de la vie.", "PMI": "Enquête mensuelle auprès des entreprises. Au-dessus de 50, l'activité progresse ; en dessous, elle recule.", "Fed": "La banque centrale des États-Unis. Elle fixe les taux d'intérêt du dollar, qui influencent presque tous les marchés.", "BCE": "La Banque centrale européenne. Elle fixe les taux d'intérêt de la zone euro.", "VIX": "Indice de la peur : il mesure l'agitation attendue sur les actions américaines.", "Brent": "Le pétrole de référence en Europe et dans une grande partie du monde. Son prix est donné par baril.", "volatilité": "L'ampleur des hausses et des baisses d'un cours. Plus elle est forte, plus le risque est grand.", "capitalisation": "La valeur totale d'un actif : son cours multiplié par le nombre d'actions ou de jetons.", "liquidité": "La facilité à acheter ou vendre sans faire bouger le prix. Si elle est faible, le cours peut varier brusquement.", "prime de risque": "Le supplément intégré dans un prix parce que les investisseurs craignent un problème.", "terres rares": "Métaux indispensables aux puces, aux aimants et aux batteries. La Chine domine leur production.", "sorties nettes": "Quand les investisseurs retirent plus d'argent d'un fonds qu'ils n'en versent.", "volumes": "La quantité d'actifs échangés. Quand ils sont faibles, un seul gros ordre peut déplacer le cours.", "peur extrême": "Lecture basse d'un indice de sentiment, noté de 0 (peur) à 100 (euphorie).", "code non audité": "Aucun expert indépendant n'a vérifié le programme. Le risque de faille ou de piratage est plus élevé.", "trêve commerciale": "Accord temporaire entre deux pays pour ne pas ajouter de droits de douane ou de restrictions.", "limite de gas": "Sur Ethereum, la quantité maximale de calcul par bloc. Plus elle est haute, plus le réseau traite d'opérations.", "staking": "Bloquer ses cryptos pour aider un réseau à fonctionner, en échange d'une récompense.", "ventes forcées": "Ventes imposées à des investisseurs endettés quand le cours baisse trop."};
@@ -89,7 +87,7 @@ const un=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDig
 const amp=c=>{const a=AMP[c.actif];return a?`${{hausse:'+',baisse:'−'}[k(c.sens)]||'±'} ${un(a.bas)} à ${un(a.haut)} %`:''};
 const ampDet=l=>{const x=(l||[]).filter(c=>AMP[c.actif]);return x.length?`<div class="amp"><b>Ampleur possible sur une séance</b>${x.map(c=>`<div><span>${E(c.nom)}<br><span class="mut">Calculé sur ${AMP[c.actif].n} variations, jusqu'au ${day(AMP[c.actif].fin)}</span></span><b class="${k(c.sens)}">${amp(c)}</b></div>`).join('')}<p class="mut">Du mouvement quotidien habituel à celui d'une journée très agitée (1 sur 10 fait plus), si l'info joue dans ce sens. C'est un repère tiré du passé, pas une prévision : le cours peut bouger moins, plus, ou dans l'autre sens.</p></div>`:''};
 let D={cartes:[],suivi:[],calendrier:[],bilan:[],actifs:[]},A=[],fj='Tout',fd='Tout',undo;
-const propre=l=>{const vu=new Set();return (Array.isArray(l)?l:[]).filter(p=>p&&typeof p.id==='string'&&typeof p.nom==='string'&&!vu.has(p.id)&&vu.add(p.id)).slice(0,200).map(p=>({id:p.id.slice(0,60),nom:p.nom.slice(0,60),groupe:String(p.groupe||'Autre').slice(0,30),m:Number.isFinite(p.m)&&p.m>0?p.m:null}))};
+const propre=l=>{const vu=new Set();return (Array.isArray(l)?l:[]).filter(p=>p&&typeof p.id==='string'&&typeof p.nom==='string'&&!vu.has(p.id)&&vu.add(p.id)).slice(0,200).map(p=>({id:p.id.slice(0,60),nom:p.nom.slice(0,60),groupe:String(p.groupe||'Autre').slice(0,30)}))};
 let pf=[],stock=true,vieuxFav=[];
 try{const s=localStorage.getItem('pf');if(s)pf=propre(JSON.parse(s));else vieuxFav=JSON.parse(localStorage.getItem('fav')||'[]')}catch{stock=false}
 const save=()=>{try{localStorage.setItem('pf',JSON.stringify(pf));stock=true}catch{stock=false}};
@@ -103,7 +101,7 @@ const chips=(el,l,v)=>$(el).innerHTML=l.map(x=>`<button aria-pressed="${x===v}" 
 const groupes=()=>[...new Set(A.map(a=>a.groupe))],trouve=id=>A.find(a=>a.id===id);
 function pourtoi(){
  const l=D.cartes.map(c=>({c,x:c.concernes.filter(x=>mien(x.actif))})).filter(o=>o.x.length),n=pf.length;$('pourtoi').hidden=false;
- $('pourtoi').innerHTML='<h2>L\'essentiel pour toi</h2>'+(!n?'<p>Note tes actifs pour voir ici ce qui les concerne.</p><div class="two"><a class="btn p" href="#portefeuille" style="display:inline-flex;align-items:center;text-decoration:none">Ajouter mes actifs</a></div>':!l.length?`<p>Aucune info importante trouvée sur ${n>1?`tes ${n} actifs`:'ton actif'} pour le moment.</p>`:l.slice(0,3).map(({c,x})=>{const s=new Set(x.map(y=>k(y.sens))),t=s.size===1?[...s][0]:'incertain';return `<button data-voir="${E(c.id)}"><b class="${t}">${S[t][0]}</b><span><b>${x.map(y=>E(y.nom)).join(', ')}</b><br>${E(c.titre)}</span></button>`}).join('')+(l.length>3?`<p class="mut" style="margin-top:12px">Et ${l.length-3} autre${l.length>4?'s':''} plus bas.</p>`:''));
+ $('pourtoi').innerHTML='<h2>L\'essentiel pour toi</h2>'+(!n?'<p>Note tes actifs pour voir ici ce qui les concerne.</p><div class="two"><a class="btn p" href="#mes-actifs" style="display:inline-flex;align-items:center;text-decoration:none">Ajouter mes actifs</a></div>':!l.length?`<p>Aucune info importante trouvée sur ${n>1?`tes ${n} actifs`:'ton actif'} pour le moment.</p>`:l.slice(0,3).map(({c,x})=>{const s=new Set(x.map(y=>k(y.sens))),t=s.size===1?[...s][0]:'incertain';return `<button data-voir="${E(c.id)}"><b class="${t}">${S[t][0]}</b><span><b>${x.map(y=>E(y.nom)).join(', ')}</b><br>${E(c.titre)}</span></button>`}).join('')+(l.length>3?`<p class="mut" style="margin-top:12px">Et ${l.length-3} autre${l.length>4?'s':''} plus bas.</p>`:''));
 }
 function jour(){
  pourtoi();
@@ -112,11 +110,9 @@ function jour(){
  $('cartes').innerHTML=l.map(carte).join('')||'<p class="card">Aucune info importante dans cette catégorie pour le moment.</p>';
 }
 function porte(){
- const tot=pf.reduce((s,p)=>s+(p.m||0),0),touche=pf.filter(p=>cite(D.cartes,p.id).length),av=stock?'':'<p class="card baisse">Cet appareil bloque l\'enregistrement. Garde ton code de sauvegarde, plus bas.</p>';
+ const touche=pf.filter(p=>cite(D.cartes,p.id).length),av=stock?'':'<p class="card baisse">Cet appareil bloque l\'enregistrement. Garde ton code de sauvegarde, plus bas.</p>';
  if(!pf.length){$('resume').innerHTML=av+`<div class="card"><h3>Note tes actifs pour voir les infos qui les concernent</h3><p>Commence par un actif courant, ou cherche le tien ci-dessous.</p><div class="two">${['btc','eth','world','sp500','nvidia','cac40'].map(trouve).filter(Boolean).map(a=>`<button class="btn" data-add="${E(a.id)}">+ ${E(a.nom)}</button>`).join('')}</div></div>`;$('infos').innerHTML='';return}
- const g={};pf.forEach(p=>{if(p.m)g[p.groupe]=(g[p.groupe]||0)+p.m});
- const max=[...pf].sort((a,b)=>(b.m||0)-(a.m||0))[0],part=tot?max.m/tot*100:0,r=n=>Math.round(n)+' %';
- $('resume').innerHTML=av+`<div class="card">${tot?`<p class="mut">Total que tu as noté</p><p class="big">${eur(tot)}</p>`:''}<p style="margin-top:6px">${touche.length} de tes ${pf.length} actif${pf.length>1?'s':''} concerné${touche.length>1?'s':''} par les infos du moment.</p>${tot?Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div class="bar"><div><span>${E(n)}</span><b>${r(v/tot*100)}</b></div><i style="width:${v/tot*100}%"></i></div>`).join(''):'<p class="mut" style="margin-top:6px">Ajoute des montants pour voir ta répartition.</p>'}${part>=50&&pf.length>1?`<p style="margin-top:12px"><b>Concentration :</b> ${E(max.nom)} pèse ${r(part)} du total noté.</p>`:''}</div><h2>Mes actifs</h2><div class="card">${pf.map(p=>{const a=trouve(p.id),l=[...cite(D.cartes,p.id),...cite(D.suivi,p.id)];return `<div class="pos"><div><b>${E(p.nom)}</b><br><span class="mut">${a?`${E(a.groupe)} · risque ${E((a.risque||'non renseigné').toLowerCase())}`:'Pas encore couvert par le récap'}</span></div><div class="px">${p.m?eur(p.m):''}<br><span class="mut">${E(a?.val||'')} ${pct(a?.var)} ${E(a?.quand||'')}</span></div><div class="acts">${l.map(c=>mini(c,p.id)).join('')}<button class="lk" data-edit="${E(p.id)}">Modifier le montant</button><button class="lk" data-del="${E(p.id)}">Retirer</button></div></div>`}).join('')}</div>`;
+ $('resume').innerHTML=av+`<div class="card"><p>${touche.length} de tes ${pf.length} actif${pf.length>1?'s':''} concerné${touche.length>1?'s':''} par les infos du moment.</p></div><h2>Mes actifs</h2><div class="card">${pf.map(p=>{const a=trouve(p.id),l=[...cite(D.cartes,p.id),...cite(D.suivi,p.id)];return `<div class="pos"><div><b>${E(p.nom)}</b><br><span class="mut">${a?`${E(a.groupe)} · risque ${E((a.risque||'non renseigné').toLowerCase())}`:'Pas encore couvert par le récap'}</span></div><div class="px">${E(a?.val||'')} ${pct(a?.var)}<br><span class="mut">${E(a?.quand||'')}</span></div><div class="acts">${l.map(c=>mini(c,p.id)).join('')}<button class="lk" data-del="${E(p.id)}">Retirer</button></div></div>`}).join('')}</div>`;
  const c=D.cartes.filter(c=>c.concernes.some(x=>mien(x.actif)));
  $('infos').innerHTML=c.length?'<h2>Les infos qui te concernent</h2>'+c.map(carte).join(''):'';
 }
@@ -125,7 +121,7 @@ function dec(){
  const q=norm($('q').value),n=a=>cite(D.cartes,a.id).length*2+cite(D.suivi,a.id).length;
  const l=A.filter(a=>!mien(a.id)&&(fd==='Tout'||a.groupe===fd)&&norm(a.nom).includes(q)).sort((a,b)=>n(b)-n(a));
  const nouv=new Set(pf.map(p=>p.groupe));
- $('dec').innerHTML=l.map(a=>{const i=[...cite(D.cartes,a.id),...cite(D.suivi,a.id)];return `<details class="card"><summary><div class="lab"><span class="mut">${E(a.groupe)} · risque ${E((a.risque||'non renseigné').toLowerCase())}</span><span>${pct(a.var)}</span></div><h3>${E(a.nom)}</h3><p>${E(a.desc||'')}</p><div class="more"></div></summary><div class="det">${a.val?`<p><b>Dernier cours :</b> ${E(a.val)} (${E(a.quand)})</p>`:'<p class="mut">Cours non disponible dans ce récap.</p>'}${pf.length&&!nouv.has(a.groupe)?'<p>Cette catégorie est absente de ton portefeuille.</p>':''}${i.length?i.map(c=>mini(c,a.id)).join(''):'<p>Aucune info importante en ce moment.</p>'}<button class="btn" data-add="${E(a.id)}">Ajouter à mon portefeuille</button></div></details>`}).join('')||'<p class="card">Aucun actif trouvé.</p>';
+ $('dec').innerHTML=l.map(a=>{const i=[...cite(D.cartes,a.id),...cite(D.suivi,a.id)];return `<details class="card"><summary><div class="lab"><span class="mut">${E(a.groupe)} · risque ${E((a.risque||'non renseigné').toLowerCase())}</span><span>${pct(a.var)}</span></div><h3>${E(a.nom)}</h3><p>${E(a.desc||'')}</p><div class="more"></div></summary><div class="det">${a.val?`<p><b>Dernier cours :</b> ${E(a.val)} (${E(a.quand)})</p>`:'<p class="mut">Cours non disponible dans ce récap.</p>'}${pf.length&&!nouv.has(a.groupe)?'<p>Cette catégorie est absente de ta liste.</p>':''}${i.length?i.map(c=>mini(c,a.id)).join(''):'<p>Aucune info importante en ce moment.</p>'}<button class="btn" data-add="${E(a.id)}">Ajouter à mes actifs</button></div></details>`}).join('')||'<p class="card">Aucun actif trouvé.</p>';
 }
 function suivi(){
  $('suivi').innerHTML=D.suivi.map(projet).join('');
@@ -139,28 +135,27 @@ function suivi(){
 const tout=()=>{jour();porte();dec();suivi();$('code').value=pf.length?JSON.stringify(pf):''};
 let tm;const toast=(t,f)=>{undo=f;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!f;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,6000)};
 const change=(l,t)=>{const av=pf;pf=l;save();tout();toast(t,()=>{pf=av;save();tout()})};
-function ajoute(a,m){change(mien(a.id)?pf.map(p=>p.id===a.id?{...p,m:m??p.m}:p):[...pf,{id:a.id,nom:a.nom,groupe:a.groupe,m:m??null}],`${a.nom} ${mien(a.id)?'mis à jour':'ajouté'}`)}
-$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('nom').value.trim(),t=$('montant').value.replace(/[\s€]/g,'').replace(',','.'),m=t?Number(t):null,er=x=>{$('err').textContent=x;$('err').hidden=!x};
- if(!n)return er('Écris le nom d\'un actif.');if(t&&!(m>0&&Number.isFinite(m)))return er('Écris un montant positif, par exemple 250.');er('');
+function ajoute(a){if(mien(a.id))return toast(`${a.nom} est déjà dans ta liste`);change([...pf,{id:a.id,nom:a.nom,groupe:a.groupe}],`${a.nom} ajouté`)}
+$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('nom').value.trim(),er=x=>{$('err').textContent=x;$('err').hidden=!x};
+ if(!n)return er('Écris le nom d\'un actif.');er('');
  const l=A.filter(a=>norm(a.nom).includes(norm(n))),a=A.find(a=>norm(a.nom)===norm(n)||a.id===norm(n))||(l.length===1?l[0]:null);
  if(!a&&l.length>1)return er(`Précise lequel : ${l.map(x=>x.nom).join(', ')}.`);
- ajoute(a||{id:'perso-'+norm(n).replace(/[^a-z0-9]+/g,'-'),nom:n,groupe:'Autre'},m);e.target.reset()});
+ ajoute(a||{id:'perso-'+norm(n).replace(/[^a-z0-9]+/g,'-'),nom:n,groupe:'Autre'});e.target.reset()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.mot){e.preventDefault();$('def').firstChild.innerHTML=`<b>${E(d.mot)}</b><br>${E(LEX[d.mot])}`;$('def').hidden=false;return}
  if(b.parentNode.id==='def'){$('def').hidden=true;return}
  if(d.voir){fj='Tout';jour();const c=$('c-'+d.voir);if(c){c.open=true;c.scrollIntoView({block:'start'});c.firstChild.focus({preventScroll:true})}return}
  if(d.add)ajoute(trouve(d.add));
  if(d.del)change(pf.filter(p=>p.id!==d.del),'Actif retiré');
- if(d.edit){const p=pf.find(p=>p.id===d.edit);$('nom').value=p.nom;$('montant').value=p.m?String(p.m).replace('.',','):'';$('form').scrollIntoView({block:'center'});$('montant').focus()}
  if(d.g){if(b.parentNode.id==='f-jour'){fj=d.g;jour()}else{fd=d.g;dec()}}});
 $('toast').lastChild.addEventListener('click',()=>{undo?.();$('toast').hidden=true});
 $('q').addEventListener('input',dec);
 $('copier').addEventListener('click',()=>{const t=JSON.stringify(pf);$('code').value=t;navigator.clipboard.writeText(t).then(()=>toast('Code copié'),()=>{$('code').select();toast('Copie le texte sélectionné')})});
-$('charger').addEventListener('click',()=>{try{const l=propre(JSON.parse($('code').value));if(!l.length)throw 0;change(l,'Portefeuille chargé')}catch{toast('Ce code n\'est pas valide')}});
-function vue(){const V=['jour','pf','dec','suivi'],v=V[['#jour','#portefeuille','#decouvrir','#suivi-projets'].indexOf(location.hash)]||'jour';
+$('charger').addEventListener('click',()=>{try{const l=propre(JSON.parse($('code').value));if(!l.length)throw 0;change(l,'Liste chargée')}catch{toast('Ce code n\'est pas valide')}});
+function vue(){const V=['jour','pf','dec','suivi'],v=V[['#jour','#mes-actifs','#decouvrir','#suivi-projets'].indexOf(location.hash)]||'jour';
  V.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach((a,i)=>V[i]===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('keydown',e=>{if(e.key==='Escape')$('def').hidden=true});addEventListener('hashchange',()=>{$('def').hidden=true;vue()});vue();
-const champs=['nom','montant','q'],hot=window.claude?.hot;hot?.snapshot?.(()=>Object.fromEntries(champs.map(i=>[i,$(i).value])));
+const champs=['nom','q'],hot=window.claude?.hot;hot?.snapshot?.(()=>Object.fromEntries(champs.map(i=>[i,$(i).value])));
 const remet=d=>{champs.forEach(i=>{if(d?.[i])$(i).value=d[i]});dec()};hot?.ready?hot.ready(remet):remet(hot?.data);
 const lit=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 // Le récap vient d'Internet ; sinon la dernière copie lue, sinon celle livrée avec l'appli.
@@ -173,7 +168,7 @@ const recap=async()=>{const l=(await Promise.allSettled(SRC.map(enLigne))).filte
  const d=l.sort((a,b)=>new Date(b.maj)-new Date(a.maj))[0];try{localStorage.setItem('recap',JSON.stringify(d))}catch{}return d};
 Promise.all([recap(),lit('catalogue.json').catch(()=>[]),lit('amplitude.json').catch(()=>({}))]).then(([d,c,am])=>{D=d;AMP=am.actifs||{};const m=new Date(d.maj);
  A=[...c.map(x=>({...x,...d.actifs.find(a=>a.id===x.id)})),...d.actifs.filter(a=>!c.some(x=>x.id===a.id))];
- if(!pf.length&&Array.isArray(vieuxFav)&&vieuxFav.length){pf=vieuxFav.map(trouve).filter(Boolean).map(a=>({id:a.id,nom:a.nom,groupe:a.groupe,m:null}));if(pf.length)save()}
+ if(!pf.length&&Array.isArray(vieuxFav)&&vieuxFav.length){pf=vieuxFav.map(trouve).filter(Boolean).map(a=>({id:a.id,nom:a.nom,groupe:a.groupe}));if(pf.length)save()}
  $('noms').innerHTML=A.map(a=>`<option value="${E(a.nom)}">`).join('');
  $('maj').textContent='Mis à jour '+m.toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
  $('titre').textContent=d.ambiance.titre;$('texte').innerHTML=M(d.ambiance.texte);
