@@ -1,0 +1,310 @@
+[
+{
+"id": "world",
+"nom": "MSCI World",
+"groupe": "ETF",
+"risque": "Modéré",
+"desc": "Plus de 1 000 entreprises de pays développés, avec une majorité d'américaines."
+},
+{
+"id": "sp500",
+"nom": "S&P 500",
+"groupe": "ETF",
+"risque": "Modéré",
+"desc": "500 grandes entreprises américaines, pondérées par leur taille."
+},
+{
+"id": "nasdaq",
+"nom": "Nasdaq Composite",
+"groupe": "ETF",
+"risque": "Élevé",
+"desc": "Actions cotées au Nasdaq, très exposées à la technologie et aux taux."
+},
+{
+"id": "stoxx600",
+"nom": "Stoxx Europe 600",
+"groupe": "ETF",
+"risque": "Modéré",
+"desc": "600 entreprises de plusieurs pays européens, tous secteurs."
+},
+{
+"id": "nvidia",
+"nom": "Nvidia",
+"groupe": "Actions US",
+"risque": "Élevé",
+"desc": "Processeurs pour l'IA et les centres de données. Sensible aux règles d'export."
+},
+{
+"id": "apple",
+"nom": "Apple",
+"groupe": "Actions US",
+"risque": "Modéré",
+"desc": "iPhone, services et accessoires. Dépend de la consommation et de la production en Asie."
+},
+{
+"id": "microsoft",
+"nom": "Microsoft",
+"groupe": "Actions US",
+"risque": "Modéré",
+"desc": "Logiciels, cloud Azure et IA pour les entreprises."
+},
+{
+"id": "alphabet",
+"nom": "Alphabet (Google)",
+"groupe": "Actions US",
+"risque": "Modéré",
+"desc": "Recherche, publicité, YouTube et cloud. Suivi de près par les autorités de concurrence."
+},
+{
+"id": "amazon",
+"nom": "Amazon",
+"groupe": "Actions US",
+"risque": "Modéré",
+"desc": "Commerce en ligne et cloud AWS."
+},
+{
+"id": "meta",
+"nom": "Meta",
+"groupe": "Actions US",
+"risque": "Élevé",
+"desc": "Facebook, Instagram et WhatsApp. Revenus surtout publicitaires, gros investissements en IA."
+},
+{
+"id": "tesla",
+"nom": "Tesla",
+"groupe": "Actions US",
+"risque": "Très élevé",
+"desc": "Voitures électriques, batteries et robotique. Cours très volatil."
+},
+{
+"id": "broadcom",
+"nom": "Broadcom",
+"groupe": "Actions US",
+"risque": "Élevé",
+"desc": "Puces sur mesure, réseau et logiciels d'infrastructure."
+},
+{
+"id": "amd",
+"nom": "AMD",
+"groupe": "Actions US",
+"risque": "Élevé",
+"desc": "Processeurs et puces IA, concurrent direct de Nvidia et d'Intel."
+},
+{
+"id": "micron",
+"nom": "Micron",
+"groupe": "Actions US",
+"risque": "Élevé",
+"desc": "Puces mémoire. Activité très cyclique."
+},
+{
+"id": "mp",
+"nom": "MP Materials",
+"groupe": "Actions US",
+"risque": "Très élevé",
+"desc": "Terres rares américaines. Dépend des tensions avec la Chine."
+},
+{
+"id": "cac40",
+"nom": "CAC 40",
+"groupe": "France",
+"risque": "Modéré",
+"desc": "40 grandes valeurs de Paris, avec un poids important du luxe et de l'industrie."
+},
+{
+"id": "lvmh",
+"nom": "LVMH",
+"groupe": "France",
+"risque": "Élevé",
+"desc": "Numéro un mondial du luxe. Sensible à la clientèle chinoise et américaine."
+},
+{
+"id": "hermes",
+"nom": "Hermès",
+"groupe": "France",
+"risque": "Élevé",
+"desc": "Luxe très haut de gamme, marges élevées."
+},
+{
+"id": "loreal",
+"nom": "L'Oréal",
+"groupe": "France",
+"risque": "Modéré",
+"desc": "Cosmétiques, présence mondiale."
+},
+{
+"id": "totalenergies",
+"nom": "TotalEnergies",
+"groupe": "France",
+"risque": "Modéré",
+"desc": "Pétrole, gaz et électricité. Suit en partie le prix du baril."
+},
+{
+"id": "airbus",
+"nom": "Airbus",
+"groupe": "France",
+"risque": "Modéré",
+"desc": "Avions, hélicoptères et défense. Dépend des cadences de production."
+},
+{
+"id": "safran",
+"nom": "Safran",
+"groupe": "France",
+"risque": "Modéré",
+"desc": "Moteurs d'avion, maintenance et défense."
+},
+{
+"id": "schneider",
+"nom": "Schneider Electric",
+"groupe": "France",
+"risque": "Modéré",
+"desc": "Équipements électriques, portés par les centres de données."
+},
+{
+"id": "airliquide",
+"nom": "Air Liquide",
+"groupe": "France",
+"risque": "Modéré",
+"desc": "Gaz industriels et médicaux."
+},
+{
+"id": "sanofi",
+"nom": "Sanofi",
+"groupe": "France",
+"risque": "Modéré",
+"desc": "Médicaments et vaccins. Dépend des résultats d'essais."
+},
+{
+"id": "bnp",
+"nom": "BNP Paribas",
+"groupe": "France",
+"risque": "Modéré",
+"desc": "Banque européenne. Sensible aux taux et au crédit."
+},
+{
+"id": "renault",
+"nom": "Renault",
+"groupe": "France",
+"risque": "Élevé",
+"desc": "Automobile, activité cyclique."
+},
+{
+"id": "stellantis",
+"nom": "Stellantis",
+"groupe": "France",
+"risque": "Très élevé",
+"desc": "Peugeot, Fiat, Jeep et d'autres marques. En réorganisation en Europe."
+},
+{
+"id": "eem",
+"nom": "Émergents (ETF EEM)",
+"groupe": "Émergents",
+"risque": "Élevé",
+"desc": "Panier d'actions de pays émergents, dont la Chine, Taïwan et l'Inde."
+},
+{
+"id": "chine",
+"nom": "Chine (Shanghai Composite)",
+"groupe": "Émergents",
+"risque": "Élevé",
+"desc": "Actions cotées à Shanghai. Sensible aux décisions de Pékin."
+},
+{
+"id": "taiwan",
+"nom": "Taïwan (Taiex)",
+"groupe": "Émergents",
+"risque": "Élevé",
+"desc": "Bourse de Taïwan, dominée par TSMC et l'électronique."
+},
+{
+"id": "inde",
+"nom": "Inde (Nifty 50)",
+"groupe": "Émergents",
+"risque": "Élevé",
+"desc": "50 grandes entreprises indiennes."
+},
+{
+"id": "tsmc",
+"nom": "TSMC",
+"groupe": "Émergents",
+"risque": "Élevé",
+"desc": "Fabrique les puces les plus avancées, dont celles de Nvidia et d'Apple."
+},
+{
+"id": "alibaba",
+"nom": "Alibaba",
+"groupe": "Émergents",
+"risque": "Élevé",
+"desc": "Commerce en ligne, cloud et IA en Chine."
+},
+{
+"id": "btc",
+"nom": "Bitcoin",
+"groupe": "Crypto",
+"risque": "Très élevé",
+"desc": "La plus grosse crypto. Offre limitée à 21 millions d'unités."
+},
+{
+"id": "eth",
+"nom": "Ethereum",
+"groupe": "Crypto",
+"risque": "Très élevé",
+"desc": "Réseau de contrats intelligents, base d'une grande partie de la finance décentralisée."
+},
+{
+"id": "sol",
+"nom": "Solana",
+"groupe": "Crypto",
+"risque": "Très élevé",
+"desc": "Réseau rapide à faibles frais, concurrent d'Ethereum."
+},
+{
+"id": "xrp",
+"nom": "XRP",
+"groupe": "Crypto",
+"risque": "Très élevé",
+"desc": "Jeton du réseau XRP Ledger, orienté paiements."
+},
+{
+"id": "bnb",
+"nom": "BNB",
+"groupe": "Crypto",
+"risque": "Très élevé",
+"desc": "Jeton lié à la plateforme Binance et à sa blockchain."
+},
+{
+"id": "bch",
+"nom": "Bitcoin Cash",
+"groupe": "Crypto",
+"risque": "Très élevé",
+"desc": "Crypto issue d'une scission de Bitcoin en 2017."
+},
+{
+"id": "link",
+"nom": "Chainlink",
+"groupe": "Crypto",
+"risque": "Très élevé",
+"desc": "Fournit des données extérieures aux contrats intelligents."
+},
+{
+"id": "strk",
+"nom": "Starknet",
+"groupe": "Crypto",
+"risque": "Extrême",
+"desc": "Réseau de seconde couche d'Ethereum. Petite capitalisation, variations brutales."
+},
+{
+"id": "or",
+"nom": "Or",
+"groupe": "Matières premières",
+"risque": "Modéré",
+"desc": "Valeur refuge classique. Ne verse aucun revenu."
+},
+{
+"id": "petrole",
+"nom": "Pétrole (Brent)",
+"groupe": "Matières premières",
+"risque": "Élevé",
+"desc": "Référence mondiale du brut. Dépend de l'OPEP+ et de la géopolitique."
+}
+]

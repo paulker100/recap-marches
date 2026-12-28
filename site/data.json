@@ -1,0 +1,967 @@
+{
+  "maj": "2026-12-28T17:44:50+01:00",
+  "ambiance": {
+    "sens": "baisse",
+    "titre": "Frappe américaine à Cuba et puces : New York recule, Paris résiste",
+    "texte": "Wall Street perd du terrain en séance, surtout la technologie, tandis que le CAC 40 finit en légère hausse de 0,23 %. Bitcoin et l'or baissent aussi, dans un marché peu actif."
+  },
+  "cartes": [
+    {
+      "id": "frappe-cuba",
+      "date": "2026-12-28",
+      "sens": "baisse",
+      "titre": "Frappe américaine à Cuba : les marchés prudents, sans panique",
+      "resume": "Les États-Unis ont frappé le port de La Havane. New York recule un peu, Paris tient et le pétrole ne s'envole pas.",
+      "concernes": [
+        {
+          "actif": "sp500",
+          "nom": "S&P 500",
+          "sens": "baisse"
+        },
+        {
+          "actif": "nasdaq",
+          "nom": "Nasdaq Composite",
+          "sens": "baisse"
+        },
+        {
+          "actif": "cac40",
+          "nom": "CAC 40",
+          "sens": "incertain"
+        },
+        {
+          "actif": "petrole",
+          "nom": "Pétrole (Brent)",
+          "sens": "incertain"
+        },
+        {
+          "actif": "totalenergies",
+          "nom": "TotalEnergies",
+          "sens": "hausse"
+        }
+      ],
+      "horizon": "Quelques jours",
+      "confiance": "Faible",
+      "prix": "En grande partie, la réaction a eu lieu dès l'ouverture de New York",
+      "pourquoi": "Selon la Maison-Blanche, la frappe a détruit un site militaire et un chantier naval. Aucune autre n'est prévue, sauf riposte cubaine. En séance, le S&P 500 perdait environ 0,5 % et le Nasdaq 0,9 %, mais la loi sur les puces pèse aussi : la part de chaque cause n'est pas connue. Les croisiéristes reculaient de 3 à 5 %. À Paris, le CAC 40 a fini à 8 401,16 points : Thales gagne 1,10 %, BNP Paribas 0,99 % et TotalEnergies 0,98 %, mais Stellantis perd 2,42 %. Le Brent, monté jusqu'à 91,96 $, est revenu vers 90,53 $, car l'espoir de discussions entre Washington et Téhéran compense les attaques près d'Ormuz.",
+      "invalide": "Une riposte de Cuba ou de nouvelles frappes aggraveraient l'effet ; un retour rapide au calme l'effacerait.",
+      "sources": [
+        {
+          "t": "Yahoo Finance, direct des marchés du 28 décembre",
+          "u": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html"
+        },
+        {
+          "t": "Yahoo Finance, Wall Street, dollar et pétrole à l'ouverture",
+          "u": "https://finance.yahoo.com/markets/articles/wall-street-slips-dollar-rises-144540292.html"
+        },
+        {
+          "t": "Yahoo Finance, Micron et MP Materials",
+          "u": "https://finance.yahoo.com/markets/stocks/articles/micron-falls-2-trump-lets-152905189.html"
+        },
+        {
+          "t": "Boursorama, CAC 40",
+          "u": "https://www.boursorama.com/bourse/indices/cours/1rPCAC/"
+        },
+        {
+          "t": "Idéal Investisseur, séance de Paris",
+          "u": "https://www.ideal-investisseur.fr/bourse-cryptos/cac-40-les-banques-et-le-petrole-maintiennent-paris-a-flot-en-fin-d-apres-midi-l-auto-decroche-34346.html"
+        },
+        {
+          "t": "Reuters via Business Recorder, pétrole",
+          "u": "https://www.brecorder.com/news/40455589/brent-futures-edge-lower-as-hopes-of-us-iran-talks-offset-tanker-attacks"
+        }
+      ],
+      "offre": "Pétrole : l'offre ne paraît pas manquer pour l'instant. Reuters cite des stocks et une production américains en hausse, et un surplus mondial attendu en 2027. Les attaques de pétroliers près d'Ormuz limitent toutefois la baisse."
+    },
+    {
+      "id": "loi-puces-sans-signature",
+      "date": "2026-12-28",
+      "sens": "baisse",
+      "titre": "Puces : Nvidia et AMD reculent, la loi va entrer en vigueur sans Trump",
+      "resume": "Les ventes de puces IA avancées à la Chine seront plus limitées début janvier. Les terres rares américaines montent.",
+      "concernes": [
+        {
+          "actif": "nvidia",
+          "nom": "Nvidia",
+          "sens": "baisse"
+        },
+        {
+          "actif": "amd",
+          "nom": "AMD",
+          "sens": "baisse"
+        },
+        {
+          "actif": "micron",
+          "nom": "Micron",
+          "sens": "baisse"
+        },
+        {
+          "actif": "taiwan",
+          "nom": "Taïwan (Taiex)",
+          "sens": "baisse"
+        },
+        {
+          "actif": "chine",
+          "nom": "Chine (Shanghai Composite)",
+          "sens": "incertain"
+        },
+        {
+          "actif": "mp",
+          "nom": "MP Materials",
+          "sens": "hausse"
+        }
+      ],
+      "horizon": "Quelques jours à quelques semaines",
+      "confiance": "Moyenne",
+      "prix": "En partie : New York a déjà réagi, mais pas à une éventuelle riposte chinoise",
+      "pourquoi": "Trump ne signera pas le texte, mais n'y met pas son veto. Il doit devenir loi le 1er janvier, ou vers le 2 selon Yahoo Finance. À l'ouverture, Nvidia perdait 2,3 % et AMD 2,4 % ; un relevé en séance montre des pertes réduites à 1,2 % environ pour les deux, et 2 % pour Micron. MP Materials gagnait 7,3 %, car Pékin étudierait des limites sur ses exportations de terres rares. En Asie, Taïwan a fini en baisse de 0,45 % et Shanghai de 0,11 %. L'effet pourrait être limité pour Nvidia, dont les prévisions n'incluent déjà aucune vente de puces de calcul pour centres de données en Chine.",
+      "invalide": "Une réaction modérée de Pékin, ou un retour des valeurs de puces dans le vert d'ici la clôture de New York.",
+      "sources": [
+        {
+          "t": "StockAnalysis, contenu et calendrier de la loi",
+          "u": "https://stockanalysis.com/news/trump-lets-chip-export-bill-become-law/"
+        },
+        {
+          "t": "Energy News Beat, exposition de Nvidia",
+          "u": "https://energynewsbeat.co/ai/trump-will-not-sign-the-china-chip-bill-but-it-becomes-law-on-january-1-and-nvidia-already-counts-no-china-compute/"
+        },
+        {
+          "t": "Yahoo Finance, Wall Street, dollar et pétrole à l'ouverture",
+          "u": "https://finance.yahoo.com/markets/articles/wall-street-slips-dollar-rises-144540292.html"
+        },
+        {
+          "t": "KuCoin, actions américaines en séance",
+          "u": "https://www.kucoin.com/news/flash/u-s-major-indices-and-ai-stocks-narrow-losses-on-dec-28"
+        },
+        {
+          "t": "Yahoo Finance, Micron et MP Materials",
+          "u": "https://finance.yahoo.com/markets/stocks/articles/micron-falls-2-trump-lets-152905189.html"
+        },
+        {
+          "t": "Yahoo Finance, direct des marchés du 28 décembre",
+          "u": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html"
+        },
+        {
+          "t": "Focus Taiwan, clôture du Taiex",
+          "u": "https://focustaiwan.tw/business/202612280008"
+        },
+        {
+          "t": "Trading Economics, Shanghai Composite",
+          "u": "https://tradingeconomics.com/china/stock-market"
+        }
+      ]
+    },
+    {
+      "id": "coinbase-faille",
+      "date": "2026-12-28",
+      "sens": "baisse",
+      "titre": "Coinbase perd environ 4 % après le vol de Noël",
+      "resume": "L'action baisse pour sa première séance depuis le piratage. Coinbase affirme que les fonds des clients ne sont pas touchés.",
+      "concernes": [
+        {
+          "actif": "coinbase",
+          "nom": "Coinbase",
+          "sens": "baisse"
+        }
+      ],
+      "horizon": "Quelques jours",
+      "confiance": "Moyenne",
+      "prix": "En partie, l'action a réagi dès l'ouverture",
+      "pourquoi": "L'action perdait 4,14 % en séance, après une clôture à 101,72 $ le 24 décembre. Le repli de Bitcoin peut aussi jouer : Strategy cédait 4,08 % et Robinhood 2,14 %. Des analystes de la blockchain estiment le vol entre 80 et 86 M$ environ ; Coinbase parle d'une petite partie de sa trésorerie, sans donner de montant, et dit avoir corrigé la faille. Les fonds auraient été convertis surtout en ether, qui ne peut pas être gelé, ce qui complique leur récupération.",
+      "invalide": "Des fonds récupérés en grande partie, ou un rebond de l'action d'ici la clôture.",
+      "sources": [
+        {
+          "t": "KuCoin, actions américaines en séance",
+          "u": "https://www.kucoin.com/news/flash/u-s-major-indices-and-ai-stocks-narrow-losses-on-dec-28"
+        },
+        {
+          "t": "Finbold, cours de Coinbase",
+          "u": "https://finbold.com/coinbase-stock-crashes-below-100-amid-hack-fears/"
+        },
+        {
+          "t": "Nacionale, montants et suites possibles",
+          "u": "https://www.nacionale.com/en/articles/coinbase-exploit-what-happens-next-coin-stock-sec-filing-recovery"
+        }
+      ]
+    },
+    {
+      "id": "bitcoin-50k",
+      "date": "2026-12-28",
+      "sens": "baisse",
+      "titre": "Bitcoin reste sous 50 000 $ et les petites cryptos chutent plus fort",
+      "resume": "Bitcoin perd environ 2,6 % en 24 h, vers 48 350 $. XRP, Chainlink et surtout Starknet reculent davantage.",
+      "concernes": [
+        {
+          "actif": "btc",
+          "nom": "Bitcoin",
+          "sens": "baisse"
+        },
+        {
+          "actif": "eth",
+          "nom": "Ethereum",
+          "sens": "baisse"
+        },
+        {
+          "actif": "sol",
+          "nom": "Solana",
+          "sens": "baisse"
+        },
+        {
+          "actif": "xrp",
+          "nom": "XRP",
+          "sens": "baisse"
+        },
+        {
+          "actif": "link",
+          "nom": "Chainlink",
+          "sens": "baisse"
+        },
+        {
+          "actif": "strk",
+          "nom": "Starknet",
+          "sens": "baisse"
+        }
+      ],
+      "horizon": "Quelques jours",
+      "confiance": "Faible",
+      "prix": "En grande partie",
+      "pourquoi": "Le repli avait commencé avant la frappe à Cuba, qui a pu l'accentuer ; aucune cause unique n'est établie. Bitcoin est descendu à 47 700 $ avant de remonter un peu. Sur 24 h, Ethereum perd 3,4 %, XRP 5,4 %, Chainlink 5 % et Starknet 9,9 %. Un dollar fort et la crainte d'une hausse des taux de la Fed pèsent aussi. L'indice de sentiment est à 13 sur 100, en « peur extrême ». Bitcoin garde toutefois une hausse de plus de 6 % sur 7 jours.",
+      "invalide": "Un retour durable au-dessus de 50 000 $, ou de fortes entrées dans les ETF américains cette semaine.",
+      "sources": [
+        {
+          "t": "DailyCoin, Bitcoin, liquidations et ETF",
+          "u": "https://dailycoin.com/bitcoin-drops-trump-cuba-strike-etf-flows-soft"
+        },
+        {
+          "t": "CoinGecko, cours",
+          "u": "https://www.coingecko.com/"
+        },
+        {
+          "t": "Yahoo Finance, Wall Street, dollar et pétrole à l'ouverture",
+          "u": "https://finance.yahoo.com/markets/articles/wall-street-slips-dollar-rises-144540292.html"
+        }
+      ],
+      "offre": "Les ventes forcées ont amplifié la baisse : environ 316 M$ de positions liquidées en 24 h, dont 243 M$ de paris à la hausse. Côté achats, les ETF Bitcoin américains ont reçu 281,7 M$ le 24 décembre, mais seulement 7,6 M$ nets sur la semaine."
+    },
+    {
+      "id": "or-fed",
+      "date": "2026-12-28",
+      "sens": "baisse",
+      "titre": "L'or baisse encore malgré les tensions, la Fed inquiète",
+      "resume": "L'or perd plus de 1 %. Les marchés pensent que la Fed pourrait encore relever ses taux en janvier.",
+      "concernes": [
+        {
+          "actif": "or",
+          "nom": "Or",
+          "sens": "baisse"
+        },
+        {
+          "actif": "sp500",
+          "nom": "S&P 500",
+          "sens": "incertain"
+        },
+        {
+          "actif": "nasdaq",
+          "nom": "Nasdaq Composite",
+          "sens": "incertain"
+        },
+        {
+          "actif": "btc",
+          "nom": "Bitcoin",
+          "sens": "incertain"
+        }
+      ],
+      "horizon": "Quelques jours",
+      "confiance": "Moyenne",
+      "prix": "En partie, une hausse en janvier est déjà jugée probable à 85 %",
+      "pourquoi": "L'or sert souvent de refuge, mais la frappe à Cuba n'a pas suffi à le soutenir. Des taux plus élevés le rendent moins attirant, car il ne verse aucun revenu, et un dollar fort le rend plus cher hors des États-Unis. Le contrat à terme perdait 1,35 % à 3 597,50 $ en séance. Le taux américain à 10 ans reste proche de 5 %. L'or sort de trois semaines de baisse et perd plus de 16 % depuis janvier. Le compte rendu de la réunion de décembre, mercredi à 20 h, pourrait confirmer ou calmer ces craintes.",
+      "invalide": "Un compte rendu moins ferme que prévu, un recul du dollar ou une aggravation des tensions.",
+      "sources": [
+        {
+          "t": "Reuters via Business Recorder, or",
+          "u": "https://www.brecorder.com/news/40455588/gold-drops-1-as-fed-rate-hike-bets-firm-dollar-weigh"
+        },
+        {
+          "t": "Yahoo Finance, Wall Street, dollar et pétrole à l'ouverture",
+          "u": "https://finance.yahoo.com/markets/articles/wall-street-slips-dollar-rises-144540292.html"
+        }
+      ],
+      "offre": "Côté demande, les particuliers indiens profitent de prix plus bas, mais les achats en Chine sont calmes. Des prises de bénéfices s'ajoutent, dans un marché peu actif."
+    }
+  ],
+  "suivi": [
+    {
+      "id": "s-loi-puces",
+      "etape": 2,
+      "maj": "2026-12-28",
+      "titre": "Loi américaine sur l'export de puces",
+      "note": "Votée par les deux chambres. Trump ne signera pas, mais n'y mettra pas son veto, donc le texte devient loi sans lui. Règles sur l'accès aux puces par le cloud attendues sous 60 jours. Pékin menace de riposter.",
+      "prochaine": "1er janvier 2027 (vers le 2 selon Yahoo Finance), entrée en vigueur attendue",
+      "concernes": [
+        {
+          "actif": "nvidia",
+          "nom": "Nvidia",
+          "sens": "baisse"
+        },
+        {
+          "actif": "amd",
+          "nom": "AMD",
+          "sens": "baisse"
+        },
+        {
+          "actif": "micron",
+          "nom": "Micron",
+          "sens": "baisse"
+        },
+        {
+          "actif": "mp",
+          "nom": "MP Materials",
+          "sens": "hausse"
+        }
+      ],
+      "sources": [
+        {
+          "t": "StockAnalysis, contenu et calendrier de la loi",
+          "u": "https://stockanalysis.com/news/trump-lets-chip-export-bill-become-law/"
+        },
+        {
+          "t": "Benzinga, déclaration de Trump et cours de Nvidia",
+          "u": "https://www.benzinga.com/markets/tech/26/12/64443171/trump-wont-sign-chip-export-bill-serious-damage-china-chris-mcguire-uncertainty"
+        },
+        {
+          "t": "Energy News Beat, exposition de Nvidia",
+          "u": "https://energynewsbeat.co/ai/trump-will-not-sign-the-china-chip-bill-but-it-becomes-law-on-january-1-and-nvidia-already-counts-no-china-compute/"
+        },
+        {
+          "t": "GMA, réaction du ministère chinois",
+          "u": "https://www.gmanetwork.com/news/topstories/world/1013750/trump-to-sign-bill-restricting-china-s-access-to-ai-chips-beijing-threatens-retaliation/story/"
+        },
+        {
+          "t": "Taipei Times, contenu de la loi",
+          "u": "https://www.taipeitimes.com/News/biz/archives/2026/12/26/2003870095"
+        },
+        {
+          "t": "Yahoo Finance, direct des marchés du 28 décembre",
+          "u": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html"
+        }
+      ]
+    },
+    {
+      "id": "s-terres-rares",
+      "etape": 0,
+      "maj": "2026-12-26",
+      "titre": "La Chine étudierait une interdiction d'exporter ses terres rares",
+      "note": "Information de Reuters citant deux sources proches, sans décision connue. Pékin pourrait aussi viser les machines étrangères contenant des terres rares chinoises.",
+      "prochaine": "Réponse de Pékin après l'entrée en vigueur de la loi américaine, attendue le 1er janvier",
+      "concernes": [
+        {
+          "actif": "mp",
+          "nom": "MP Materials",
+          "sens": "hausse"
+        },
+        {
+          "actif": "nvidia",
+          "nom": "Nvidia",
+          "sens": "baisse"
+        },
+        {
+          "actif": "chine",
+          "nom": "Chine",
+          "sens": "incertain"
+        }
+      ],
+      "sources": [
+        {
+          "t": "BNN Bloomberg, exclusivité Reuters sur les terres rares",
+          "u": "https://www.bnnbloomberg.ca/business/international/2026/12/23/china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-reuters-exclusive/"
+        }
+      ]
+    },
+    {
+      "id": "s-glamsterdam",
+      "etape": 2,
+      "maj": "2026-12-26",
+      "titre": "Ethereum prévoit sa mise à jour Glamsterdam",
+      "note": "Transactions traitées en parallèle et limite de gas visée à 200 millions. Le logiciel Lighthouse v9.0.0, compatible, est sorti ; ses utilisateurs doivent l'installer avant le 7 janvier.",
+      "prochaine": "7 janvier 2027, mise à jour de Lighthouse ; 26 janvier, activation",
+      "concernes": [
+        {
+          "actif": "eth",
+          "nom": "Ethereum",
+          "sens": "hausse"
+        }
+      ],
+      "sources": [
+        {
+          "t": "Coin Insider",
+          "u": "https://www.coininsider.org/news/ethereum-glamsterdam-mainnet-upgrade/"
+        },
+        {
+          "t": "KuCoin News, Lighthouse v9.0",
+          "u": "https://www.kucoin.com/news/flash/ethereum-client-lighthouse-v9-0-released-requires-upgrade-by-january-7-2027"
+        }
+      ]
+    },
+    {
+      "id": "s-starknet",
+      "etape": 1,
+      "maj": "2026-12-28",
+      "titre": "Starknet prévoit sa propre blockchain, minée avec Bitcoin",
+      "note": "Petite crypto : environ 495 M$ de capitalisation dimanche soir. Lundi après-midi, le cours perdait 9,9 % en 24 h, à 0,0546 $, sans annonce trouvée pour l'expliquer. Vote consultatif : 90,96 % de soutien au 27 décembre, mais 104 portefeuilles seulement, dont deux pèsent 37 % des voix. Aucune date de lancement ferme et code non audité. Liquidité limitée ; nouveau déblocage de jetons indiqué pour le 15 janvier.",
+      "prochaine": "29 décembre à 16 h 35 (Paris), fin du vote ; réseau de test visé en janvier",
+      "concernes": [
+        {
+          "actif": "strk",
+          "nom": "Starknet",
+          "sens": "baisse"
+        }
+      ],
+      "sources": [
+        {
+          "t": "crypto.news, décompte du 27 décembre",
+          "u": "https://crypto.news/starknet-l1-vote-bitcoin-miners-strk-rewards/"
+        },
+        {
+          "t": "BeInCrypto, vote Starknet",
+          "u": "https://beincrypto.com/starknet-price-rally-bitcoin-miners-vote/"
+        },
+        {
+          "t": "CoinGecko, Starknet",
+          "u": "https://www.coingecko.com/en/coins/starknet"
+        },
+        {
+          "t": "GNcrypto",
+          "u": "https://www.gncrypto.news/news/strk-rises-13-7-percent-as-starknet-vote-nears-dec-29/"
+        },
+        {
+          "t": "CoinGecko, cours",
+          "u": "https://www.coingecko.com/"
+        }
+      ]
+    },
+    {
+      "id": "s-solana-pq",
+      "etape": 1,
+      "maj": "2026-12-24",
+      "titre": "Solana prévoit des signatures résistantes au quantique",
+      "note": "Objectif de calendrier, pas une date ferme.",
+      "prochaine": "Février 2027 (cible)",
+      "concernes": [
+        {
+          "actif": "sol",
+          "nom": "Solana",
+          "sens": "hausse"
+        }
+      ],
+      "sources": [
+        {
+          "t": "Cointribune",
+          "u": "https://www.cointribune.com/en/top-7-cryptos-to-watch-2027"
+        }
+      ]
+    },
+    {
+      "id": "s-nvidia-cloud",
+      "etape": 0,
+      "maj": "2026-12-17",
+      "titre": "Nvidia préparerait un partage de revenus avec les clouds",
+      "note": "Information de Bloomberg citant des sources proches, non officialisée. Le titre avait bondi de près de 12 % en séance.",
+      "prochaine": "Confirmation ou démenti de Nvidia",
+      "concernes": [
+        {
+          "actif": "nvidia",
+          "nom": "Nvidia",
+          "sens": "hausse"
+        }
+      ],
+      "sources": [
+        {
+          "t": "Yahoo Finance",
+          "u": "https://finance.yahoo.com/markets/article/nvidia-stock-jumps-as-investors-eye-lutnick-hearing-micron-earnings-145240840.html"
+        }
+      ]
+    },
+    {
+      "id": "s-apple-micron",
+      "etape": 1,
+      "maj": "2026-12-16",
+      "titre": "Apple et Micron : 8,5 Md$ pour des puces mémoire américaines",
+      "note": "Accord annoncé. L'effet sur les ventes de Micron prendra du temps.",
+      "prochaine": "Calendrier de production",
+      "concernes": [
+        {
+          "actif": "apple",
+          "nom": "Apple",
+          "sens": "incertain"
+        },
+        {
+          "actif": "micron",
+          "nom": "Micron",
+          "sens": "hausse"
+        }
+      ],
+      "sources": [
+        {
+          "t": "CNBC",
+          "u": "https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html"
+        }
+      ]
+    },
+    {
+      "id": "s-stellantis",
+      "etape": 1,
+      "maj": "2026-12-17",
+      "titre": "Stellantis veut réduire ses capacités en Europe",
+      "note": "Plus de 800 000 véhicules par an en moins d'ici 2030, pour remplir les usines à 80 % contre 60 %. Le groupe dément une augmentation de capital. Le titre perd 68 % depuis janvier.",
+      "prochaine": "Reprise de la production après les fêtes",
+      "concernes": [
+        {
+          "actif": "stellantis",
+          "nom": "Stellantis",
+          "sens": "incertain"
+        }
+      ],
+      "sources": [
+        {
+          "t": "Boursorama",
+          "u": "https://www.boursorama.com/bourse/actualites/face-a-la-crise-stellantis-reduit-ses-capacites-de-production-cfb7699ead50e97e84a6eb65e216037d"
+        }
+      ]
+    }
+  ],
+  "calendrier": [
+    {
+      "date": "2026-12-29",
+      "titre": "Prix immobiliers américains (Case-Shiller) ; fin du vote Starknet",
+      "actifs": "S&P 500, Starknet"
+    },
+    {
+      "date": "2026-12-30",
+      "titre": "Compte rendu de la réunion de la Fed (20 h, Paris) ; PMI de Chicago",
+      "actifs": "Nasdaq, Bitcoin"
+    },
+    {
+      "date": "2026-12-31",
+      "titre": "PMI chinois ; inscriptions au chômage américaines ; demi-séance à Paris",
+      "actifs": "Émergents, S&P 500, CAC 40"
+    },
+    {
+      "date": "2027-01-01",
+      "titre": "Entrée en vigueur attendue de la loi américaine sur les puces ; Bourses fermées",
+      "actifs": "Nvidia, AMD, Micron"
+    },
+    {
+      "date": "2027-01-08",
+      "titre": "Emploi américain de décembre",
+      "actifs": "S&P 500, Nasdaq"
+    },
+    {
+      "date": "2027-01-13",
+      "titre": "Inflation américaine (CPI) de décembre",
+      "actifs": "Tous"
+    },
+    {
+      "date": "2027-01-26",
+      "titre": "Activation de Glamsterdam",
+      "actifs": "Ethereum"
+    },
+    {
+      "date": "2027-01-27",
+      "titre": "Décision de la Fed sur les taux",
+      "actifs": "Tous"
+    }
+  ],
+  "actifs": [
+    {
+      "id": "world",
+      "nom": "MSCI World",
+      "groupe": "ETF"
+    },
+    {
+      "id": "sp500",
+      "nom": "S&P 500",
+      "groupe": "ETF",
+      "val": "7 393,49",
+      "var": -0.5,
+      "quand": "28 déc., en séance"
+    },
+    {
+      "id": "nasdaq",
+      "nom": "Nasdaq Composite",
+      "groupe": "ETF",
+      "val": "24 963,91",
+      "var": -0.89,
+      "quand": "28 déc., en séance"
+    },
+    {
+      "id": "nvidia",
+      "nom": "Nvidia",
+      "groupe": "Actions US",
+      "var": -1.2,
+      "quand": "28 déc., en séance"
+    },
+    {
+      "id": "apple",
+      "nom": "Apple",
+      "groupe": "Actions US"
+    },
+    {
+      "id": "amd",
+      "nom": "AMD",
+      "groupe": "Actions US",
+      "var": -1.25,
+      "quand": "28 déc., en séance"
+    },
+    {
+      "id": "micron",
+      "nom": "Micron",
+      "groupe": "Actions US",
+      "var": -2.0,
+      "quand": "28 déc., en séance"
+    },
+    {
+      "id": "mp",
+      "nom": "MP Materials",
+      "groupe": "Actions US",
+      "var": 7.26,
+      "quand": "28 déc., en séance"
+    },
+    {
+      "id": "microsoft",
+      "nom": "Microsoft",
+      "groupe": "Actions US"
+    },
+    {
+      "id": "alphabet",
+      "nom": "Alphabet (Google)",
+      "groupe": "Actions US"
+    },
+    {
+      "id": "amazon",
+      "nom": "Amazon",
+      "groupe": "Actions US"
+    },
+    {
+      "id": "broadcom",
+      "nom": "Broadcom",
+      "groupe": "Actions US",
+      "var": 0.03,
+      "quand": "28 déc., en séance"
+    },
+    {
+      "id": "coinbase",
+      "nom": "Coinbase",
+      "groupe": "Actions US",
+      "var": -4.14,
+      "quand": "28 déc., en séance"
+    },
+    {
+      "id": "cac40",
+      "nom": "CAC 40",
+      "groupe": "France",
+      "val": "8 401,16",
+      "var": 0.23,
+      "quand": "28 déc., clôture"
+    },
+    {
+      "id": "stellantis",
+      "nom": "Stellantis",
+      "groupe": "France",
+      "val": "2,905 €",
+      "var": -2.42,
+      "quand": "28 déc., clôture"
+    },
+    {
+      "id": "renault",
+      "nom": "Renault",
+      "groupe": "France",
+      "val": "28,79 €",
+      "var": -1.4,
+      "quand": "28 déc., clôture"
+    },
+    {
+      "id": "totalenergies",
+      "nom": "TotalEnergies",
+      "groupe": "France",
+      "val": "79,66 €",
+      "var": 0.98,
+      "quand": "28 déc., clôture"
+    },
+    {
+      "id": "eem",
+      "nom": "Émergents (ETF EEM)",
+      "groupe": "Émergents"
+    },
+    {
+      "id": "chine",
+      "nom": "Chine (Shanghai Composite)",
+      "groupe": "Émergents",
+      "val": "3 553,67",
+      "var": -0.11,
+      "quand": "28 déc., clôture"
+    },
+    {
+      "id": "taiwan",
+      "nom": "Taïwan (Taiex)",
+      "groupe": "Émergents",
+      "val": "37 870,34",
+      "var": -0.45,
+      "quand": "28 déc., clôture"
+    },
+    {
+      "id": "inde",
+      "nom": "Inde (Nifty 50)",
+      "groupe": "Émergents",
+      "val": "25 390,65",
+      "var": 0.44,
+      "quand": "28 déc., clôture"
+    },
+    {
+      "id": "btc",
+      "nom": "Bitcoin",
+      "groupe": "Crypto",
+      "val": "48 352 $",
+      "var": -2.6,
+      "quand": "28 déc., après-midi"
+    },
+    {
+      "id": "eth",
+      "nom": "Ethereum",
+      "groupe": "Crypto",
+      "val": "1 536,83 $",
+      "var": -3.4,
+      "quand": "28 déc., après-midi"
+    },
+    {
+      "id": "sol",
+      "nom": "Solana",
+      "groupe": "Crypto",
+      "val": "58,67 $",
+      "var": -2.6,
+      "quand": "28 déc., après-midi"
+    },
+    {
+      "id": "strk",
+      "nom": "Starknet",
+      "groupe": "Crypto",
+      "val": "0,0546 $",
+      "var": -9.9,
+      "quand": "28 déc., après-midi"
+    },
+    {
+      "id": "xrp",
+      "nom": "XRP",
+      "groupe": "Crypto",
+      "val": "0,7568 $",
+      "var": -5.4,
+      "quand": "28 déc., après-midi"
+    },
+    {
+      "id": "bnb",
+      "nom": "BNB",
+      "groupe": "Crypto",
+      "val": "457,51 $",
+      "var": -2.5,
+      "quand": "28 déc., après-midi"
+    },
+    {
+      "id": "bch",
+      "nom": "Bitcoin Cash",
+      "groupe": "Crypto",
+      "val": "180,53 $",
+      "var": -3.1,
+      "quand": "28 déc., après-midi"
+    },
+    {
+      "id": "link",
+      "nom": "Chainlink",
+      "groupe": "Crypto",
+      "val": "7,43 $",
+      "var": -5.0,
+      "quand": "28 déc., après-midi"
+    },
+    {
+      "id": "or",
+      "nom": "Or",
+      "groupe": "Matières premières",
+      "val": "3 597,50 $",
+      "var": -1.35,
+      "quand": "28 déc., contrat à terme"
+    },
+    {
+      "id": "petrole",
+      "nom": "Pétrole (Brent)",
+      "groupe": "Matières premières",
+      "val": "90,53 $",
+      "var": -0.3,
+      "quand": "28 déc., après-midi"
+    },
+    {
+      "id": "hermes",
+      "nom": "Hermès",
+      "groupe": "France"
+    },
+    {
+      "id": "lvmh",
+      "nom": "LVMH",
+      "groupe": "France",
+      "val": "375,60 €",
+      "var": 0.64,
+      "quand": "28 déc., 16 h 25"
+    },
+    {
+      "id": "loreal",
+      "nom": "L'Oréal",
+      "groupe": "France"
+    },
+    {
+      "id": "airbus",
+      "nom": "Airbus",
+      "groupe": "France"
+    },
+    {
+      "id": "safran",
+      "nom": "Safran",
+      "groupe": "France"
+    },
+    {
+      "id": "schneider",
+      "nom": "Schneider Electric",
+      "groupe": "France"
+    },
+    {
+      "id": "airliquide",
+      "nom": "Air Liquide",
+      "groupe": "France"
+    },
+    {
+      "id": "sanofi",
+      "nom": "Sanofi",
+      "groupe": "France"
+    },
+    {
+      "id": "bnp",
+      "nom": "BNP Paribas",
+      "groupe": "France",
+      "val": "96,46 €",
+      "var": 0.99,
+      "quand": "28 déc., clôture"
+    },
+    {
+      "id": "tsmc",
+      "nom": "TSMC",
+      "groupe": "Émergents",
+      "var": -1.08,
+      "quand": "28 déc., New York"
+    }
+  ],
+  "bilan": [
+    {
+      "id": "treve-us-chine",
+      "date": "2026-12-25",
+      "actif": "S&P 500",
+      "sens": "hausse",
+      "ref": "7 430,93",
+      "j1": null,
+      "j7": null
+    },
+    {
+      "id": "pce-novembre",
+      "date": "2026-12-25",
+      "actif": "Nasdaq Composite",
+      "sens": "baisse",
+      "ref": "25 187,15",
+      "j1": null,
+      "j7": null
+    },
+    {
+      "id": "emergents-divises",
+      "date": "2026-12-25",
+      "actif": "Inde (Nifty 50)",
+      "sens": "baisse",
+      "ref": "25 280,40",
+      "j1": 0.44,
+      "j7": null
+    },
+    {
+      "id": "loi-puces",
+      "date": "2026-12-25",
+      "actif": "Micron",
+      "sens": "baisse",
+      "ref": "760,19 $",
+      "j1": null,
+      "j7": null
+    },
+    {
+      "id": "starknet-vote",
+      "date": "2026-12-25",
+      "actif": "Starknet",
+      "sens": "baisse",
+      "ref": "0,0635 $",
+      "j1": -4.7,
+      "j7": null
+    },
+    {
+      "id": "loi-puces-chine",
+      "date": "2026-12-26",
+      "actif": "Chine (Shanghai Composite)",
+      "sens": "baisse",
+      "ref": "3 557,74",
+      "j1": -0.11,
+      "j7": null
+    },
+    {
+      "id": "petrole-hormuz",
+      "date": "2026-12-26",
+      "actif": "Pétrole (Brent)",
+      "sens": "hausse",
+      "ref": "90,80 $",
+      "j1": null,
+      "j7": null
+    },
+    {
+      "id": "coinbase-faille",
+      "date": "2026-12-26",
+      "actif": "Coinbase",
+      "sens": "baisse",
+      "ref": "101,72 $",
+      "j1": null,
+      "j7": null
+    },
+    {
+      "id": "solana-ventes",
+      "date": "2026-12-27",
+      "actif": "Solana",
+      "sens": "baisse",
+      "ref": "59,60 $",
+      "j1": -0.74,
+      "j7": null
+    },
+    {
+      "id": "petrole-total",
+      "date": "2026-12-27",
+      "actif": "TotalEnergies",
+      "sens": "hausse",
+      "ref": "78,89 €",
+      "j1": 0.98,
+      "j7": null
+    },
+    {
+      "id": "loi-puces-nvidia",
+      "date": "2026-12-28",
+      "actif": "Nvidia",
+      "sens": "baisse",
+      "ref": "141,83 $",
+      "j1": null,
+      "j7": null
+    },
+    {
+      "id": "or-fed",
+      "date": "2026-12-28",
+      "actif": "Or",
+      "sens": "baisse",
+      "ref": "3 602,04 $",
+      "j1": null,
+      "j7": null
+    }
+  ]
+}
