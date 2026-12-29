@@ -1,198 +1,31 @@
 {
-  "maj": "2026-12-29T06:45:16+01:00",
+  "maj": "2026-12-29T17:45:11+01:00",
   "ambiance": {
-    "sens": "hausse",
-    "titre": "L'Asie rebondit grâce aux puces, le pétrole remonte",
-    "texte": "New York a limité ses pertes lundi et Taïwan gagne plus de 2 % ce matin. Les attaques près d'Ormuz et la Fed invitent toutefois à la prudence."
+    "sens": "incertain",
+    "titre": "Les marchés font du surplace avant la Fed",
+    "texte": "Paris finit stable après un plus haut de trois mois et New York recule un peu. L'or et le pétrole ont perdu leur avance du matin."
   },
   "cartes": [
     {
-      "id": "puces-rebond",
-      "date": "2026-12-29",
-      "sens": "hausse",
-      "titre": "Les puces se reprennent, Taïwan bondit de 2,2 %",
-      "resume": "Les valeurs de puces ont effacé leurs pertes à New York, puis monté en Asie, malgré la loi américaine qui vise la Chine.",
-      "concernes": [
-        {
-          "actif": "taiwan",
-          "nom": "Taïwan (Taiex)",
-          "sens": "hausse"
-        },
-        {
-          "actif": "tsmc",
-          "nom": "TSMC",
-          "sens": "hausse"
-        },
-        {
-          "actif": "amd",
-          "nom": "AMD",
-          "sens": "hausse"
-        },
-        {
-          "actif": "broadcom",
-          "nom": "Broadcom",
-          "sens": "hausse"
-        },
-        {
-          "actif": "nvidia",
-          "nom": "Nvidia",
-          "sens": "incertain"
-        },
-        {
-          "actif": "micron",
-          "nom": "Micron",
-          "sens": "baisse"
-        },
-        {
-          "actif": "chine",
-          "nom": "Chine (Shanghai Composite)",
-          "sens": "incertain"
-        }
-      ],
-      "horizon": "Quelques jours",
-      "confiance": "Moyenne",
-      "prix": "En grande partie, le rebond a déjà eu lieu à New York et en Asie",
-      "pourquoi": "Lundi, l'indice américain des semi-conducteurs a fini en hausse de 0,84 % après une ouverture en baisse. Broadcom gagne 1,4 % et AMD 0,6 % ; Nvidia, en recul de plus de 2 % le matin, termine stable à 141,85 $. Micron perd encore 1,8 %. Ce mardi, le Taiex a clôturé à 38 719,91 points (+2,24 %) et Shanghai avançait légèrement en séance. Les investisseurs semblent miser sur la demande liée à l'IA plus que sur les limites d'export. Le risque principal reste une riposte de Pékin, par exemple sur les terres rares : USA Rare Earth a pris 13,1 % lundi.",
-      "invalide": "Une riposte chinoise forte, ou un nouveau recul des puces à l'ouverture de New York.",
-      "sources": [
-        {
-          "t": "The Company Chronicle, clôture de New York",
-          "u": "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
-        },
-        {
-          "t": "Bloomberg via Swissinfo, marchés asiatiques",
-          "u": "https://www.swissinfo.ch/eng/asian-equities-rise-on-tech,-bonds-and-dollar-slip:-markets-wrap/92608019"
-        },
-        {
-          "t": "Business Upturn, clôture du Taiex",
-          "u": "https://businessupturn.com/asia/east-asia/taiwan/taiwans-taiex-climbs-2-24-to-close-near-session-highs-on-tuesday/"
-        },
-        {
-          "t": "Trading Economics, Shanghai Composite",
-          "u": "https://tradingeconomics.com/china/stock-market"
-        },
-        {
-          "t": "Yahoo Finance, direct des marchés du 28 décembre",
-          "u": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html"
-        }
-      ]
-    },
-    {
-      "id": "petrole-ormuz",
-      "date": "2026-12-29",
-      "sens": "hausse",
-      "titre": "Le pétrole remonte vers 91 $ après une nouvelle attaque",
-      "resume": "Un pétrolier a été touché près d'Ormuz et l'Iran refuse des discussions directes. Le Brent reprend environ 1 %.",
-      "concernes": [
-        {
-          "actif": "petrole",
-          "nom": "Pétrole (Brent)",
-          "sens": "hausse"
-        },
-        {
-          "actif": "totalenergies",
-          "nom": "TotalEnergies",
-          "sens": "hausse"
-        },
-        {
-          "actif": "inde",
-          "nom": "Inde (Nifty 50)",
-          "sens": "baisse"
-        }
-      ],
-      "horizon": "Quelques jours",
-      "confiance": "Moyenne",
-      "prix": "En partie, le Brent a déjà repris environ 1 $",
-      "pourquoi": "Le Brent s'échangeait vers 91,16 $ ce matin (+1,12 %), après 90,15 $ lundi soir. Un pétrolier a été touché par un projectile lundi près de Khasab, à Oman. Téhéran juge les discussions directes inutiles tant que les sanctions ne sont pas abordées, ce qui affaiblit l'espoir qui pesait hier sur les prix. Un baril plus cher peut aider TotalEnergies, mais il alourdit la facture de pays importateurs comme l'Inde et peut entretenir l'inflation.",
-      "invalide": "Une reprise des discussions entre Washington et Téhéran, ou un retour du Brent sous 90 $.",
-      "sources": [
-        {
-          "t": "Trading Economics, Brent",
-          "u": "https://tradingeconomics.com/commodity/brent-crude-oil"
-        },
-        {
-          "t": "Yahoo Finance, pétrole et Ormuz",
-          "u": "https://finance.yahoo.com/energy/articles/oil-steadies-hormuz-shipping-risks-013029162.html"
-        },
-        {
-          "t": "Trading Economics, Bourse indienne",
-          "u": "https://tradingeconomics.com/india/stock-market"
-        }
-      ],
-      "offre": "L'offre est menacée près d'Ormuz et les États-Unis bloquent les ports iraniens. En face, les exportations de la région se rétablissent et un surplus mondial est attendu en 2027, ce qui contredit en partie la hausse."
-    },
-    {
-      "id": "frappe-cuba",
-      "date": "2026-12-29",
-      "sens": "incertain",
-      "titre": "Cuba : New York recule à peine, l'inquiétude retombe",
-      "resume": "Le S&P 500 n'a perdu que 0,16 % lundi. Les contrats à terme européens montent un peu avant l'ouverture.",
-      "concernes": [
-        {
-          "actif": "sp500",
-          "nom": "S&P 500",
-          "sens": "incertain"
-        },
-        {
-          "actif": "nasdaq",
-          "nom": "Nasdaq Composite",
-          "sens": "incertain"
-        },
-        {
-          "actif": "world",
-          "nom": "MSCI World",
-          "sens": "incertain"
-        },
-        {
-          "actif": "cac40",
-          "nom": "CAC 40",
-          "sens": "hausse"
-        }
-      ],
-      "horizon": "Quelques jours",
-      "confiance": "Faible",
-      "prix": "En grande partie, les pertes de lundi ont été réduites avant la clôture",
-      "pourquoi": "Après la frappe américaine à La Havane, le S&P 500 a fini à 7 418,97 points, le Nasdaq à 25 090,63 (-0,38 %) et le Dow Jones à 50 481,92 (-0,11 %). Les croisiéristes restent touchés : Norwegian perd 3,1 % et Royal Caribbean 2,3 %. Cette nuit, les contrats à terme sur l'Euro Stoxx 50 gagnaient 0,3 %, mais ceux du S&P 500 cédaient 0,1 %. Le CAC 40 part de 8 401,16 points. Les échanges sont peu nombreux en fin d'année, ce qui peut exagérer les mouvements dans les deux sens.",
-      "invalide": "Une riposte cubaine ou une nouvelle frappe, ou une ouverture de Paris en baisse.",
-      "sources": [
-        {
-          "t": "The Company Chronicle, clôture de New York",
-          "u": "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
-        },
-        {
-          "t": "Bloomberg via Swissinfo, marchés asiatiques",
-          "u": "https://www.swissinfo.ch/eng/asian-equities-rise-on-tech,-bonds-and-dollar-slip:-markets-wrap/92608019"
-        },
-        {
-          "t": "Yahoo Finance, direct des marchés du 28 décembre",
-          "u": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-cuba-strike-143308358.html"
-        },
-        {
-          "t": "Boursorama, CAC 40",
-          "u": "https://www.boursorama.com/bourse/indices/cours/1rPCAC/"
-        }
-      ]
-    },
-    {
       "id": "or-fed",
       "date": "2026-12-29",
-      "sens": "incertain",
-      "titre": "L'or respire, tout le monde attend la Fed mercredi",
-      "resume": "L'or reprend 0,4 % après sa chute de lundi. Le compte rendu de la Fed, mercredi soir, peut faire bouger les marchés.",
+      "sens": "baisse",
+      "titre": "L'or recule de 1 % avant le compte rendu de la Fed",
+      "resume": "Le dollar et les taux américains montent, ce qui pèse sur l'or. Le compte rendu de la Fed est attendu mercredi à 20 h.",
       "concernes": [
         {
           "actif": "or",
           "nom": "Or",
+          "sens": "baisse"
+        },
+        {
+          "actif": "nasdaq",
+          "nom": "Nasdaq Composite",
           "sens": "incertain"
         },
         {
           "actif": "sp500",
           "nom": "S&P 500",
-          "sens": "incertain"
-        },
-        {
-          "actif": "nasdaq",
-          "nom": "Nasdaq Composite",
           "sens": "incertain"
         },
         {
@@ -203,21 +36,191 @@
       ],
       "horizon": "Jusqu'à mercredi soir",
       "confiance": "Moyenne",
-      "prix": "En partie, une hausse des taux en janvier est jugée probable à plus de 80 %",
-      "pourquoi": "L'or valait environ 3 608 $ l'once ce matin, après une baisse de plus de 1 % lundi. La Fed a relevé ses taux en décembre à l'unanimité et a laissé entendre que d'autres hausses étaient possibles. Les marchés estiment à plus de 80 % la probabilité d'un quart de point de plus en janvier, et à 60 % environ celle d'une autre hausse en mars. Le taux américain à 10 ans est à 5,04 %. Des taux élevés pénalisent souvent l'or, qui ne verse aucun revenu, ainsi que les valeurs technologiques et les cryptos.",
-      "invalide": "Un compte rendu nettement plus ferme ou plus souple que prévu, mercredi à 20 h.",
+      "prix": "En partie, une hausse des taux en janvier est estimée probable à 82 %",
+      "pourquoi": "L'or a effacé son avance du matin et cote environ 3 557 $ l'once (-1,00 %), près de son plus bas depuis plus d'un mois. Le taux américain à 10 ans était à 5,06 % avant l'ouverture de New York, après une pointe à 5,105 %. Lundi, les ventes de dette américaine à 2 et 5 ans ont trouvé preneur à des taux plus élevés que prévu. La Fed a porté ses taux à 4 %-4,25 % en décembre, et les marchés s'attendent à d'autres hausses. Des taux élevés peuvent peser sur l'or, qui ne verse aucun revenu, sur la tech et sur les cryptos.",
+      "invalide": "Un compte rendu plus souple que prévu mercredi, ou une baisse nette du dollar et des taux.",
       "sources": [
         {
           "t": "Trading Economics, or",
           "u": "https://tradingeconomics.com/commodity/gold"
         },
         {
-          "t": "Bloomberg via Swissinfo, marchés asiatiques",
-          "u": "https://www.swissinfo.ch/eng/asian-equities-rise-on-tech,-bonds-and-dollar-slip:-markets-wrap/92608019"
+          "t": "StockTitan, direct du 29 décembre",
+          "u": "https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026"
         },
         {
-          "t": "The Company Chronicle, clôture de New York",
-          "u": "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
+          "t": "Yahoo Finance, direct des marchés du 29 décembre",
+          "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+        }
+      ]
+    },
+    {
+      "id": "puces-rebond",
+      "date": "2026-12-29",
+      "sens": "incertain",
+      "titre": "Les puces rechutent un peu, les terres rares montent",
+      "resume": "Après le bond de Taïwan ce matin, AMD et Nvidia baissent à New York. Une riposte chinoise reste redoutée.",
+      "concernes": [
+        {
+          "actif": "amd",
+          "nom": "AMD",
+          "sens": "baisse"
+        },
+        {
+          "actif": "nvidia",
+          "nom": "Nvidia",
+          "sens": "baisse"
+        },
+        {
+          "actif": "broadcom",
+          "nom": "Broadcom",
+          "sens": "incertain"
+        },
+        {
+          "actif": "mp",
+          "nom": "MP Materials",
+          "sens": "hausse"
+        },
+        {
+          "actif": "taiwan",
+          "nom": "Taïwan (Taiex)",
+          "sens": "incertain"
+        },
+        {
+          "actif": "chine",
+          "nom": "Chine (Shanghai Composite)",
+          "sens": "incertain"
+        }
+      ],
+      "horizon": "Quelques jours",
+      "confiance": "Moyenne",
+      "prix": "En partie, les mouvements du jour sont limités sauf sur les terres rares",
+      "pourquoi": "En séance, AMD et Intel perdent environ 1 %, Nvidia 0,6 % (141,00 $) et Broadcom 0,3 %. Ce matin, le Taiex avait pris 2,24 % et Shanghai a fini en hausse de 0,25 %. Les investisseurs pèsent la loi américaine sur l'export de puces et une possible riposte de Pékin sur les terres rares. MP Materials gagnait 3,29 % à 43,48 $ peu avant 16 h. Selon l'Agence internationale de l'énergie, la Chine a produit 91 % des terres rares raffinées pour aimants en 2024.",
+      "invalide": "Une clôture des puces en hausse à New York, ou un geste d'apaisement entre Washington et Pékin.",
+      "sources": [
+        {
+          "t": "Trading Economics, Bourse américaine",
+          "u": "https://tradingeconomics.com/united-states/stock-market"
+        },
+        {
+          "t": "Benzinga, MP Materials mardi",
+          "u": "https://www.benzinga.com/trading-ideas/movers/26/12/64476679/whats-going-on-with-mp-materials-stock-on-tuesday"
+        },
+        {
+          "t": "StockTitan, direct du 29 décembre",
+          "u": "https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026"
+        },
+        {
+          "t": "Trading Economics, Shanghai Composite",
+          "u": "https://tradingeconomics.com/china/stock-market"
+        },
+        {
+          "t": "Business Upturn, clôture du Taiex",
+          "u": "https://businessupturn.com/asia/east-asia/taiwan/taiwans-taiex-climbs-2-24-to-close-near-session-highs-on-tuesday/"
+        }
+      ]
+    },
+    {
+      "id": "petrole-ormuz",
+      "date": "2026-12-29",
+      "sens": "incertain",
+      "titre": "Le pétrole repasse sous 90 $ malgré les attaques",
+      "resume": "La hausse du matin n'a pas tenu : le Brent perd 0,5 %. L'offre abondante compense la peur autour d'Ormuz.",
+      "concernes": [
+        {
+          "actif": "petrole",
+          "nom": "Pétrole (Brent)",
+          "sens": "incertain"
+        },
+        {
+          "actif": "totalenergies",
+          "nom": "TotalEnergies",
+          "sens": "incertain"
+        },
+        {
+          "actif": "inde",
+          "nom": "Inde (Nifty 50)",
+          "sens": "incertain"
+        }
+      ],
+      "horizon": "Quelques jours",
+      "confiance": "Faible",
+      "prix": "En grande partie, le Brent a rendu toute son avance du matin",
+      "pourquoi": "Le Brent cote environ 89,69 $ (-0,51 %), contre 91,16 $ ce matin. Le scénario de hausse présenté ce matin est donc affaibli. Les attaques de pétroliers près d'Oman et le blocage des discussions entre Washington et Téhéran soutiennent encore les prix, sans suffire aujourd'hui. TotalEnergies a tout de même fini en hausse de 1,04 % à 80,49 €. En Inde, pays importateur, le Nifty 50 a perdu 0,51 %, en partie à cause du pétrole plus cher du matin.",
+      "invalide": "Une nouvelle attaque qui bloque le trafic à Ormuz (hausse), ou une vraie reprise des discussions avec l'Iran (baisse).",
+      "sources": [
+        {
+          "t": "Trading Economics, Brent",
+          "u": "https://tradingeconomics.com/commodity/brent-crude-oil"
+        },
+        {
+          "t": "Boursorama, CAC 40 et palmarès",
+          "u": "https://www.boursorama.com/cours/1rPCAC/"
+        },
+        {
+          "t": "Trading Economics, Bourse indienne",
+          "u": "https://tradingeconomics.com/india/stock-market"
+        }
+      ],
+      "offre": "L'offre mondiale reste assez abondante et un surplus est attendu en 2027. Cela contredit la crainte d'une pénurie liée à Ormuz et peut expliquer que les attaques fassent moins monter les prix."
+    },
+    {
+      "id": "frappe-cuba",
+      "date": "2026-12-29",
+      "sens": "incertain",
+      "titre": "Paris touche un plus haut de 3 mois, puis finit stable",
+      "resume": "Le CAC 40 termine à 8 396 points (-0,06 %). Cuba inquiète peu, mais les échanges sont rares en fin d'année.",
+      "concernes": [
+        {
+          "actif": "cac40",
+          "nom": "CAC 40",
+          "sens": "incertain"
+        },
+        {
+          "actif": "loreal",
+          "nom": "L'Oréal",
+          "sens": "baisse"
+        },
+        {
+          "actif": "sp500",
+          "nom": "S&P 500",
+          "sens": "incertain"
+        },
+        {
+          "actif": "world",
+          "nom": "MSCI World",
+          "sens": "incertain"
+        }
+      ],
+      "horizon": "Quelques jours",
+      "confiance": "Faible",
+      "prix": "En grande partie, les indices bougent peu",
+      "pourquoi": "Le CAC 40 est monté à 8 416,33 points en séance avant de finir à 8 396,09, ce qui met fin à sept hausses de suite. TotalEnergies (+1,04 %) mène l'indice ; Danone (-1,43 %), EssilorLuxottica (-1,23 %) et L'Oréal (-1,08 %) le freinent. À New York, le S&P 500 cédait environ 0,3 % en séance. Donald Trump a parlé d'une « première phase » après la frappe sur Cuba, donc une suite reste possible. Des volumes faibles peuvent amplifier les mouvements.",
+      "invalide": "Une nouvelle frappe ou une riposte cubaine, ou une sortie nette du CAC 40 au-dessus de 8 416 points.",
+      "sources": [
+        {
+          "t": "Boursorama, CAC 40 et palmarès",
+          "u": "https://www.boursorama.com/cours/1rPCAC/"
+        },
+        {
+          "t": "Zonebourse, palmarès du CAC 40",
+          "u": "https://www.zonebourse.com/actualite-bourse/cac40-entre-incertitudes-et-fetes-de-fin-d-annee-l-attentisme-s-impose-a-paris-ce7e59dbdc8ff72c"
+        },
+        {
+          "t": "BFM Bourse, CAC 40 et Cuba",
+          "u": "https://www.tradingsat.com/cac-40-FR0003500008/actualites/cac-40-surveillant-toujours-la-situation-a-cuba-le-cac-40-peine-a-avancer-1176338.html"
+        },
+        {
+          "t": "Idéal Investisseur, séance de l'après-midi",
+          "u": "https://www.ideal-investisseur.fr/bourse-cryptos/le-cac-40-frole-un-nouveau-record-en-milieu-d-apres-midi-mais-la-seance-reste-indecise-34355.html"
+        },
+        {
+          "t": "Yahoo Finance, direct des marchés du 29 décembre",
+          "u": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+        },
+        {
+          "t": "Trading Economics, Bourse américaine",
+          "u": "https://tradingeconomics.com/united-states/stock-market"
         }
       ]
     },
@@ -225,8 +228,8 @@
       "id": "bitcoin-50k",
       "date": "2026-12-29",
       "sens": "incertain",
-      "titre": "Bitcoin remonte vers 49 200 $, mais la demande reste faible",
-      "resume": "Bitcoin reprend un peu plus de 1 % en 24 h. Son réseau tourne au ralenti et Coinbase a encore baissé lundi.",
+      "titre": "Bitcoin retombe vers 48 100 $ malgré des achats d'ETF",
+      "resume": "Les ETF Bitcoin ont reçu de l'argent pour la 3e séance de suite, mais le cours a rendu son gain de la nuit.",
       "concernes": [
         {
           "actif": "btc",
@@ -237,45 +240,32 @@
           "actif": "eth",
           "nom": "Ethereum",
           "sens": "incertain"
-        },
-        {
-          "actif": "coinbase",
-          "nom": "Coinbase",
-          "sens": "baisse"
         }
       ],
       "horizon": "Quelques jours",
       "confiance": "Faible",
       "prix": "En partie",
-      "pourquoi": "Bitcoin s'échange autour de 49 200 $ et Ethereum vers 1 583 $. Bitcoin avait dépassé brièvement 50 000 $ à Noël et fini la semaine en hausse d'environ 6 %. Selon Glassnode, la reprise vient surtout des échanges sur les plateformes : les frais du réseau sont au plus bas depuis janvier 2020. Aucune annonce trouvée n'explique clairement le rebond de cette nuit. Coinbase a perdu 3,6 % lundi, sa première séance après le vol de Noël, et Strategy 3,5 %.",
-      "invalide": "Un passage durable au-dessus de 50 000 $ avec de vraies entrées dans les ETF, ou une rechute sous 47 700 $, le plus bas de lundi.",
+      "pourquoi": "Bitcoin cote environ 48 110 $, contre 49 197 $ ce matin, et Ethereum environ 1 536 $. Aucune annonce trouvée n'explique clairement ce repli. Lundi, des portefeuilles liés à Mt. Gox, une plateforme en faillite, ont déplacé 34 358 bitcoins (1,66 Md$), une première depuis juin. Rien ne montre une vente à ce stade, mais ce type de transfert peut inquiéter. L'attente de la Fed peut aussi freiner les achats.",
+      "invalide": "Un passage durable au-dessus de 50 000 $, ou une rechute sous 47 690 $, le plus bas de lundi.",
       "sources": [
         {
           "t": "CoinGecko, cours",
           "u": "https://www.coingecko.com/"
         },
         {
-          "t": "KuCoin, étude Glassnode sur Bitcoin",
-          "u": "https://kucoin.com/news/flash/bitcoin-rebounds-to-50k-as-on-chain-activity-hits-7-year-low"
+          "t": "The Cryptonomist, flux des ETF Bitcoin",
+          "u": "https://en.cryptonomist.ch/2026/12/29/bitcoin-etf-inflows-4/"
         },
         {
-          "t": "TFTC, flux des ETF Bitcoin",
-          "u": "https://www.tftc.io/bitcoin-etf-flows/december-2026"
+          "t": "Crypto Times, marché du 29 décembre",
+          "u": "https://cryptotimes.io/2026/12/29/crypto-market-today-btc-reclaims-49k-etf-inflows-return-zec-leads-gains"
         },
         {
-          "t": "The Company Chronicle, clôture de New York",
-          "u": "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
-        },
-        {
-          "t": "Bloomberg via Swissinfo, marchés asiatiques",
-          "u": "https://www.swissinfo.ch/eng/asian-equities-rise-on-tech,-bonds-and-dollar-slip:-markets-wrap/92608019"
-        },
-        {
-          "t": "DailyCoin, plus bas de lundi",
-          "u": "https://dailycoin.com/bitcoin-drops-trump-cuba-strike-etf-flows-soft"
+          "t": "The Block, transfert Mt. Gox",
+          "u": "https://www.theblock.co/news/business/2026-12-28-mt-gox-moves-bitcoin-to-fresh-wallets-457896"
         }
       ],
-      "offre": "Les ETF Bitcoin américains ont reçu 281,7 M$ le 24 décembre, mais perdent environ 1,7 Md$ sur le mois. Le chiffre du 28 décembre n'était pas disponible. La demande de fond ne confirme donc pas encore le rebond."
+      "offre": "Côté achats, les ETF Bitcoin ont reçu 147,9 M$ lundi et 449,4 M$ en trois séances, mais décembre reste négatif d'environ 1,55 Md$. Côté ventes possibles, les 34 358 bitcoins liés à Mt. Gox ont bougé sans vente confirmée. Les ETF Ethereum ont perdu 9,7 M$ lundi."
     }
   ],
   "suivi": [
@@ -396,13 +386,13 @@
       "etape": 1,
       "maj": "2026-12-29",
       "titre": "Starknet prévoit sa propre blockchain, minée avec Bitcoin",
-      "note": "Petite crypto : environ 495 M$ de capitalisation dimanche soir. Cours autour de 0,0553 $ ce matin, après une forte baisse lundi sans annonce trouvée pour l'expliquer. Vote consultatif : 90,96 % de soutien au 27 décembre, mais 104 portefeuilles seulement, dont deux pèsent 37 % des voix. Aucune date de lancement ferme et code non audité. Liquidité limitée ; nouveau déblocage de jetons indiqué pour le 15 janvier.",
-      "prochaine": "Aujourd'hui à 16 h 35 (Paris), fin du vote ; réseau de test visé en janvier",
+      "note": "Petite crypto : environ 468 M$ de capitalisation. Cours vers 0,0591 $ ce soir (+7,8 % en 24 h), après une forte baisse lundi. Le vote consultatif devait finir à 16 h 35 ; son résultat final n'a pas été trouvé (90,96 % de soutien au 27 décembre, mais 104 portefeuilles seulement). Starknet veut aussi quitter Ethereum pour cette nouvelle chaîne quelques mois après son lancement. Risques : liquidité limitée, cours très instable, aucun audit du code trouvé.",
+      "prochaine": "Résultat du vote ; 15 janvier, déblocage d'environ 127 M de jetons ; lancement visé au 1er trimestre 2027",
       "concernes": [
         {
           "actif": "strk",
           "nom": "Starknet",
-          "sens": "baisse"
+          "sens": "incertain"
         }
       ],
       "sources": [
@@ -419,12 +409,12 @@
           "u": "https://www.coingecko.com/en/coins/starknet"
         },
         {
-          "t": "GNcrypto",
-          "u": "https://www.gncrypto.news/news/strk-rises-13-7-percent-as-starknet-vote-nears-dec-29/"
-        },
-        {
           "t": "CoinGecko, cours",
           "u": "https://www.coingecko.com/"
+        },
+        {
+          "t": "crypto.news, projet de quitter Ethereum",
+          "u": "https://crypto.news/starknet-l1-replace-ethereum-settlement"
         }
       ]
     },
@@ -520,11 +510,6 @@
   ],
   "calendrier": [
     {
-      "date": "2026-12-29",
-      "titre": "Prix immobiliers américains (Case-Shiller) ; fin du vote Starknet",
-      "actifs": "S&P 500, Starknet"
-    },
-    {
       "date": "2026-12-30",
       "titre": "Compte rendu de la réunion de la Fed (20 h, Paris) ; PMI de Chicago",
       "actifs": "Nasdaq, Bitcoin"
@@ -555,6 +540,11 @@
       "actifs": "Tous"
     },
     {
+      "date": "2027-01-15",
+      "titre": "Déblocage d'environ 127 millions de jetons Starknet (1,2 % de l'offre)",
+      "actifs": "Starknet"
+    },
+    {
       "date": "2027-01-26",
       "titre": "Activation de Glamsterdam",
       "actifs": "Ethereum"
@@ -575,9 +565,9 @@
       "id": "sp500",
       "nom": "S&P 500",
       "groupe": "ETF",
-      "val": "7 418,97",
-      "var": -0.16,
-      "quand": "28 déc., clôture"
+      "val": "7 394,83",
+      "var": -0.33,
+      "quand": "29 déc., en séance"
     },
     {
       "id": "nasdaq",
@@ -591,17 +581,17 @@
       "id": "nvidia",
       "nom": "Nvidia",
       "groupe": "Actions US",
-      "val": "141,85 $",
-      "var": 0.01,
-      "quand": "28 déc., clôture"
+      "val": "141,00 $",
+      "var": -0.6,
+      "quand": "29 déc., en séance"
     },
     {
       "id": "apple",
       "nom": "Apple",
       "groupe": "Actions US",
-      "val": "343,76 $",
-      "var": -0.6,
-      "quand": "28 déc., clôture"
+      "val": "343,65 $",
+      "var": -0.03,
+      "quand": "29 déc., en séance"
     },
     {
       "id": "amd",
@@ -620,15 +610,18 @@
     {
       "id": "mp",
       "nom": "MP Materials",
-      "groupe": "Actions US"
+      "groupe": "Actions US",
+      "val": "43,48 $",
+      "var": 3.29,
+      "quand": "29 déc., vers 16 h"
     },
     {
       "id": "microsoft",
       "nom": "Microsoft",
       "groupe": "Actions US",
-      "val": "463,73 $",
-      "var": -0.6,
-      "quand": "28 déc., clôture"
+      "val": "461,83 $",
+      "var": -0.41,
+      "quand": "29 déc., en séance"
     },
     {
       "id": "alphabet",
@@ -642,16 +635,17 @@
       "id": "amazon",
       "nom": "Amazon",
       "groupe": "Actions US",
-      "val": "274,04 $",
-      "var": -0.1,
-      "quand": "28 déc., clôture"
+      "val": "273,05 $",
+      "var": -0.36,
+      "quand": "29 déc., en séance"
     },
     {
       "id": "broadcom",
       "nom": "Broadcom",
       "groupe": "Actions US",
-      "var": 1.4,
-      "quand": "28 déc., clôture"
+      "val": "403,02 $",
+      "var": -0.27,
+      "quand": "29 déc., en séance"
     },
     {
       "id": "coinbase",
@@ -664,33 +658,27 @@
       "id": "cac40",
       "nom": "CAC 40",
       "groupe": "France",
-      "val": "8 401,16",
-      "var": 0.23,
-      "quand": "28 déc., clôture"
+      "val": "8 396,09",
+      "var": -0.06,
+      "quand": "29 déc., clôture"
     },
     {
       "id": "stellantis",
       "nom": "Stellantis",
-      "groupe": "France",
-      "val": "2,905 €",
-      "var": -2.42,
-      "quand": "28 déc., clôture"
+      "groupe": "France"
     },
     {
       "id": "renault",
       "nom": "Renault",
-      "groupe": "France",
-      "val": "28,79 €",
-      "var": -1.4,
-      "quand": "28 déc., clôture"
+      "groupe": "France"
     },
     {
       "id": "totalenergies",
       "nom": "TotalEnergies",
       "groupe": "France",
-      "val": "79,66 €",
-      "var": 0.98,
-      "quand": "28 déc., clôture"
+      "val": "80,49 €",
+      "var": 1.04,
+      "quand": "29 déc., clôture"
     },
     {
       "id": "eem",
@@ -701,9 +689,9 @@
       "id": "chine",
       "nom": "Chine (Shanghai Composite)",
       "groupe": "Émergents",
-      "val": "3 564,09",
-      "var": 0.29,
-      "quand": "29 déc., en séance"
+      "val": "3 562,50",
+      "var": 0.25,
+      "quand": "29 déc., clôture"
     },
     {
       "id": "taiwan",
@@ -717,131 +705,156 @@
       "id": "inde",
       "nom": "Inde (Nifty 50)",
       "groupe": "Émergents",
-      "val": "25 390,65",
-      "var": 0.44,
-      "quand": "28 déc., clôture"
+      "val": "25 220,30",
+      "var": -0.51,
+      "quand": "29 déc., clôture"
     },
     {
       "id": "btc",
       "nom": "Bitcoin",
       "groupe": "Crypto",
-      "val": "49 197 $",
-      "var": 1.3,
-      "quand": "29 déc., matin"
+      "val": "48 110 $",
+      "var": 0.5,
+      "quand": "29 déc., soir"
     },
     {
       "id": "eth",
       "nom": "Ethereum",
       "groupe": "Crypto",
-      "val": "1 583,35 $",
-      "var": 1.1,
-      "quand": "29 déc., matin"
+      "val": "1 536,49 $",
+      "var": 0.4,
+      "quand": "29 déc., soir"
     },
     {
       "id": "sol",
       "nom": "Solana",
       "groupe": "Crypto",
-      "val": "60,24 $",
-      "quand": "29 déc., matin"
+      "val": "59,30 $",
+      "var": 1.0,
+      "quand": "29 déc., soir"
     },
     {
       "id": "strk",
       "nom": "Starknet",
       "groupe": "Crypto",
-      "val": "0,0553 $",
-      "quand": "29 déc., matin"
+      "val": "0,0591 $",
+      "var": 7.8,
+      "quand": "29 déc., soir"
     },
     {
       "id": "xrp",
       "nom": "XRP",
       "groupe": "Crypto",
-      "val": "0,7704 $",
-      "quand": "29 déc., matin"
+      "val": "0,7477 $",
+      "var": 1.9,
+      "quand": "29 déc., soir"
     },
     {
       "id": "bnb",
       "nom": "BNB",
       "groupe": "Crypto",
-      "val": "463,40 $",
-      "quand": "29 déc., matin"
+      "val": "456,63 $",
+      "var": 0.1,
+      "quand": "29 déc., soir"
     },
     {
       "id": "bch",
       "nom": "Bitcoin Cash",
       "groupe": "Crypto",
-      "val": "186,62 $",
-      "quand": "29 déc., matin"
+      "val": "179,87 $",
+      "var": 0.5,
+      "quand": "29 déc., soir"
     },
     {
       "id": "link",
       "nom": "Chainlink",
       "groupe": "Crypto",
-      "val": "7,74 $",
-      "quand": "29 déc., matin"
+      "val": "7,46 $",
+      "var": 0.5,
+      "quand": "29 déc., soir"
     },
     {
       "id": "or",
       "nom": "Or",
       "groupe": "Matières premières",
-      "val": "3 608,30 $",
-      "var": 0.41,
-      "quand": "29 déc., matin, au comptant"
+      "val": "3 557,45 $",
+      "var": -1.0,
+      "quand": "29 déc., soir, au comptant"
     },
     {
       "id": "petrole",
       "nom": "Pétrole (Brent)",
       "groupe": "Matières premières",
-      "val": "91,16 $",
-      "var": 1.12,
-      "quand": "29 déc., matin"
+      "val": "89,69 $",
+      "var": -0.51,
+      "quand": "29 déc., soir"
     },
     {
       "id": "hermes",
       "nom": "Hermès",
-      "groupe": "France"
+      "groupe": "France",
+      "val": "1 206,25 €",
+      "var": -0.19,
+      "quand": "29 déc., 16 h 30, en séance"
     },
     {
       "id": "lvmh",
       "nom": "LVMH",
-      "groupe": "France"
+      "groupe": "France",
+      "val": "373,18 €",
+      "var": -0.62,
+      "quand": "29 déc., 16 h 30, en séance"
     },
     {
       "id": "loreal",
       "nom": "L'Oréal",
-      "groupe": "France"
+      "groupe": "France",
+      "var": -1.08,
+      "quand": "29 déc., clôture"
     },
     {
       "id": "airbus",
       "nom": "Airbus",
-      "groupe": "France"
+      "groupe": "France",
+      "val": "208,80 €",
+      "var": -0.29,
+      "quand": "29 déc., 16 h 30, en séance"
     },
     {
       "id": "safran",
       "nom": "Safran",
-      "groupe": "France"
+      "groupe": "France",
+      "val": "329,85 €",
+      "var": -0.29,
+      "quand": "29 déc., 16 h 30, en séance"
     },
     {
       "id": "schneider",
       "nom": "Schneider Electric",
-      "groupe": "France"
+      "groupe": "France",
+      "var": 0.65,
+      "quand": "29 déc., clôture"
     },
     {
       "id": "airliquide",
       "nom": "Air Liquide",
-      "groupe": "France"
+      "groupe": "France",
+      "val": "186,36 €",
+      "var": -0.1,
+      "quand": "29 déc., 16 h 30, en séance"
     },
     {
       "id": "sanofi",
       "nom": "Sanofi",
-      "groupe": "France"
+      "groupe": "France",
+      "val": "100,61 €",
+      "var": -0.07,
+      "quand": "29 déc., 16 h 30, en séance"
     },
     {
       "id": "bnp",
       "nom": "BNP Paribas",
-      "groupe": "France",
-      "val": "96,46 €",
-      "var": 0.99,
-      "quand": "28 déc., clôture"
+      "groupe": "France"
     },
     {
       "id": "tsmc",
@@ -855,17 +868,17 @@
       "id": "meta",
       "nom": "Meta",
       "groupe": "Actions US",
-      "val": "729,11 $",
-      "var": -1.1,
-      "quand": "28 déc., clôture"
+      "val": "726,19 $",
+      "var": -0.4,
+      "quand": "29 déc., en séance"
     },
     {
       "id": "tesla",
       "nom": "Tesla",
       "groupe": "Actions US",
-      "val": "385,83 $",
-      "var": -1.95,
-      "quand": "28 déc., clôture"
+      "val": "385,29 $",
+      "var": -0.14,
+      "quand": "29 déc., en séance"
     }
   ],
   "bilan": [
@@ -992,7 +1005,7 @@
       "actif": "CAC 40",
       "sens": "hausse",
       "ref": "8 401,16",
-      "j1": null,
+      "j1": -0.06,
       "j7": null
     }
   ]
