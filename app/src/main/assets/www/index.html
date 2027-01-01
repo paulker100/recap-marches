@@ -63,6 +63,8 @@ textarea{padding:10px 14px;min-height:80px}label{display:block;font-size:14px;co
 .av summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 0;border-top:1px solid var(--line)}.av:first-child summary{border:0}.av summary>:nth-child(2n){text-align:end;font-variant-numeric:tabular-nums}
 .av[open] summary{padding-bottom:8px}.av .in{padding-bottom:14px}.liste{padding-block:2px}
 .ed{display:flex;gap:8px;margin:6px 0 10px}.ed .btn{border-radius:12px;min-height:48px}
+#pla{margin:16px 0 0;padding:0 0 14px;overflow:hidden}#pla canvas{display:block;width:100%;height:248px;touch-action:pan-y;cursor:grab}
+#pla-t{padding:0 16px;min-height:72px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 nav{position:fixed;inset:auto 0 0;background:var(--pan);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:2}
 nav a{flex:1;max-width:190px;text-align:center;padding:18px 2px;text-decoration:none;font-weight:500;font-size:14px;color:var(--mut);border-top:3px solid transparent}
 nav [aria-current]{color:#fff;font-weight:700;border-color:#fff}
@@ -72,6 +74,7 @@ nav [aria-current]{color:#fff;font-weight:700;border-color:#fff}
 <section id="v-jour"><div class="card" id="pourtoi" style="margin:16px 0 0" hidden></div><div class="chips" id="f-jour"></div><p class="mut" style="margin-bottom:12px">Les pourcentages indiquent l'ampleur habituelle d'une séance, pas une prévision.</p><div id="cartes"></div></section>
 
 <section id="v-pf" hidden>
+<div class="card" id="pla" hidden><canvas id="globe" role="img"></canvas><div id="pla-t" aria-live="polite"></div></div>
 <div id="resume" style="padding-top:16px"></div>
 <h2>Ajouter un actif</h2>
 <form class="card" id="form"><label for="nom" style="margin-top:0">Actif (action, ETF, crypto…)</label><input id="nom" list="noms" autocomplete="off" placeholder="Ex. Bitcoin, LVMH, S&amp;P 500"><datalist id="noms"></datalist>
@@ -140,13 +143,59 @@ const fiche=p=>{const a=trouve(p.id);return {...p,a,t:a?type(a):p.t||'Autre',z:a
 const TEINTE={ETF:'#ffffff',Actions:'#9db7e8',Crypto:'#a78bda',Autre:'#6b6b6b'};
 const nombre=x=>{let t=x.replace(/[\s€]/g,'');t=/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)||/\..*,/.test(t)?t.replace(/\./g,'').replace(',','.'):t.replace(',','.');const n=Number(t);return t&&n>0&&n<1e12?Math.round(n*100)/100:null};
 const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
+// La planète : surface = répartition par type (à surface égale), lunes = actifs (aire selon le montant).
+const PL={lunes:[],pts:[],yaw:-.25,sel:null,tot:0,raf:0,drag:null,vu:false};
+const calme=matchMedia('(prefers-reduced-motion: reduce)');
+function planete(l,tot,types){
+ const ok=tot>0;$('pla').hidden=!ok;if(!ok){PL.lunes=[];return}
+ const N=1500,g=Math.PI*(3-Math.sqrt(5)),pts=[];
+ for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*g;pts.push({x:r*Math.cos(a),y,z:r*Math.sin(a),k:.3*y+.95*r*Math.cos(a)+.1*Math.sin(3*a)*r+.06*Math.sin(5*y+a)*r})}
+ pts.sort((a,b)=>b.k-a.k);let d=0,cum=0;types.forEach(([t,v],i)=>{cum+=v;const f=i===types.length-1?N:Math.round(cum/tot*N);for(;d<f;d++)pts[d].c=TEINTE[t]});
+ const lu=l.filter(p=>p.m).slice(0,12);
+ PL.pts=pts;PL.tot=tot;PL.lunes=lu.map((p,i)=>({id:p.id,nom:p.nom,t:p.t,z:p.z,m:p.m,c:TEINTE[p.t],s:Math.sqrt(p.m/tot),o:1.36+(lu.length>1?.6*i/(lu.length-1):.25),a:i*2.4}));
+ PL.reste=l.filter(p=>p.m).length-lu.length;
+ if(!PL.lunes.some(x=>x.id===PL.sel))PL.sel=null;
+ $('globe').setAttribute('aria-label',`Planète de ton portefeuille : ${types.map(([t,v])=>`${t} ${un(v/tot*100)} %`).join(', ')}. Le détail est écrit plus bas.`);
+ legende();tourne();
+}
+function legende(){
+ const x=PL.lunes.find(x=>x.id===PL.sel);
+ $('pla-t').innerHTML=x?`<p><b>${E(x.nom)}</b> <span class="mut">${x.t==='Crypto'?'Crypto':`${x.t} · ${E(x.z)}`}</span><br>${eur(x.m)} · ${un(x.m/PL.tot*100)} %</p><button class="btn" data-lune="${E(x.id)}">Détail</button>`:`<p class="mut" style="grid-column:1/-1">Chaque lune est un de tes actifs : plus elle est grosse, plus il pèse. Fais glisser pour tourner, touche une lune.${PL.reste>0?` Tes 12 plus gros actifs sont affichés.`:''}</p>`;
+}
+function dessine(){
+ const c=$('globe'),w=c.clientWidth,h=c.clientHeight;if(!w)return;
+ const q=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(w*q)){c.width=Math.round(w*q);c.height=Math.round(h*q)}
+ const x=c.getContext('2d');x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,w,h);
+ const R=Math.min(w/2/2.2,92),cx=w/2,cy=h/2,p=.42,cp=Math.cos(p),sp=Math.sin(p),cyaw=Math.cos(PL.yaw),syaw=Math.sin(PL.yaw);
+ const inc=(X,Y,Z)=>({x:cx+R*X,y:cy-R*(Y*cp-Z*sp),z:Y*sp+Z*cp});
+ const lunes=PL.lunes.map(m=>{const a=m.a+PL.yaw*1.5/m.o,P=inc(m.o*Math.cos(a),0,m.o*Math.sin(a));return Object.assign(m,{px:P.x,py:P.y,pz:P.z,r:4+13*m.s})});
+ const arc=(m,av)=>{x.beginPath();let on=false;for(let i=0;i<=72;i++){const a=i/72*Math.PI*2,P=inc(m.o*Math.cos(a),0,m.o*Math.sin(a));if((P.z>=0)===av){on?x.lineTo(P.x,P.y):x.moveTo(P.x,P.y);on=true}else on=false}x.strokeStyle=m.id===PL.sel?'rgba(255,255,255,.7)':'rgba(255,255,255,.13)';x.lineWidth=1;x.stroke()};
+ const lune=m=>{const f=x.createRadialGradient(m.px-m.r*.4,m.py-m.r*.45,m.r*.1,m.px,m.py,m.r*1.15);f.addColorStop(0,m.c);f.addColorStop(.55,m.c);f.addColorStop(1,'#1c1c1c');x.globalAlpha=m.pz<0?.55:1;x.fillStyle=f;x.beginPath();x.arc(m.px,m.py,m.r,0,7);x.fill();x.globalAlpha=1;if(m.id===PL.sel){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(m.px,m.py,m.r+4,0,7);x.stroke()}};
+ lunes.forEach(m=>arc(m,false));lunes.filter(m=>m.pz<0).sort((a,b)=>a.pz-b.pz).forEach(lune);
+ const b=x.createRadialGradient(cx-R*.4,cy-R*.45,R*.1,cx,cy,R);b.addColorStop(0,'#2a2a2a');b.addColorStop(1,'#0d0d0d');x.fillStyle=b;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+ for(const t of PL.pts){const X=t.x*cyaw-t.z*syaw,Z=t.x*syaw+t.z*cyaw,P=inc(X,t.y,Z);if(P.z<=0)continue;const Y=(cy-P.y)/R,li=Math.max(0,-.45*X+.5*Y+.74*P.z);x.globalAlpha=Math.min(1,.42+.75*li);x.fillStyle=t.c;const e=1+1.5*P.z;x.fillRect(P.x-e/2,P.y-e/2,e,e)}
+ x.globalAlpha=1;lunes.forEach(m=>arc(m,true));lunes.filter(m=>m.pz>=0).sort((a,b)=>a.pz-b.pz).forEach(lune);
+}
+function tourne(){
+ cancelAnimationFrame(PL.raf);dessine();if(calme.matches)return;let av=0;
+ const pas=t=>{if($('pla').hidden||$('v-pf').hidden||document.hidden||!PL.vu)return;if(t-av>32){if(!PL.drag&&!PL.sel&&av)PL.yaw+=Math.min(t-av,100)*.00022;av=t;dessine()}PL.raf=requestAnimationFrame(pas)};
+ PL.raf=requestAnimationFrame(pas);
+}
+const vuPla=new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v!==PL.vu){PL.vu=v;if(v)tourne()}});vuPla.observe($('globe'));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&PL.vu)tourne()});addEventListener('resize',dessine);calme.addEventListener('change',tourne);
+$('globe').addEventListener('pointerdown',e=>{PL.drag={x:e.clientX,y:e.clientY,yaw:PL.yaw,bouge:false};$('globe').setPointerCapture(e.pointerId)});
+$('globe').addEventListener('pointermove',e=>{const d=PL.drag;if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>6)d.bouge=true;if(d.bouge){PL.yaw=d.yaw+dx*.009;dessine()}});
+$('globe').addEventListener('pointercancel',()=>PL.drag=null);
+$('globe').addEventListener('pointerup',e=>{const d=PL.drag;PL.drag=null;if(!d||d.bouge)return;const b=$('globe').getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top,R=Math.min(b.width/2/2.2,92);
+ const cache=m=>m.pz<0&&Math.hypot(m.px-b.width/2,m.py-b.height/2)<R,l=PL.lunes.filter(m=>!cache(m)).map(m=>({m,d:Math.hypot(m.px-X,m.py-Y)-m.r})).filter(o=>o.d<20).sort((a,b)=>a.d-b.d);
+ PL.sel=l.length?l[0].m.id:null;legende();dessine()});
 let edite=null;const ouverts=new Set();
 function porte(){
  const av=stock?'':'<p class="card baisse">Cet appareil bloque l\'enregistrement. Garde ton code de sauvegarde, plus bas.</p>';
- if(!pf.length){$('resume').innerHTML=av+'<div class="card"><h3>Note tes actifs pour voir tout ce que tu possèdes</h3><p>Touche une suggestion plus bas, ou cherche le tien. Ajoute les montants pour voir ton total et ta répartition.</p></div>';$('infos').innerHTML='';return}
+ if(!pf.length){$('resume').innerHTML=av+'<div class="card"><h3>Note tes actifs pour voir tout ce que tu possèdes</h3><p>Touche une suggestion plus bas, ou cherche le tien. Ajoute les montants pour voir ton total et ta répartition.</p></div>';$('infos').innerHTML='';planete([],0,[]);return}
  const l=pf.map(fiche).sort((x,y)=>(y.m||0)-(x.m||0)),tot=l.reduce((n,p)=>n+(p.m||0),0),sans=l.filter(p=>!p.m).length,pc=v=>un(v/tot*100)+' %';
  const par=c=>Object.entries(l.reduce((g,p)=>{if(p.m)g[p[c]]=(g[p[c]]||0)+p.m;return g},{})).sort((x,y)=>y[1]-x[1]);
- const types=par('t'),zones=par('z');
+ const types=par('t'),zones=par('z');planete(l,tot,types);
  const ligne=p=>{const n=[...cite(D.cartes,p.id),...cite(D.suivi,p.id)];return `<details class="av" data-id="${E(p.id)}" ${ouverts.has(p.id)||edite===p.id?'open':''}><summary><b>${E(p.nom)}</b><b>${p.m?eur(p.m):'—'}</b><span class="mut">${E(p.z)}${n.length?` · ${n.length} info${n.length>1?'s':''}`:''}</span><span class="mut">${p.m?pc(p.m):'sans montant'}</span></summary><div class="in">${p.a?.val?`<p class="mut">Dernier cours : ${E(p.a.val)} ${pct(p.a.var)} ${E(p.a.quand||'')}</p>`:''}${p.a?'':'<p class="mut">Pas encore couvert par le récap.</p>'}${n.map(c=>mini(c,p.id)).join('')}${edite===p.id?`<form class="ed" data-ed="${E(p.id)}"><input id="ed-m" aria-label="Montant en euros pour ${E(p.nom)}" inputmode="decimal" autocomplete="off" placeholder="Montant en euros" value="${p.m?String(p.m).replace('.',','):''}"><button class="btn p">OK</button></form>`:`<button class="lk" data-edit="${E(p.id)}">${p.m?'Modifier le montant':'Ajouter un montant'}</button><button class="lk" data-del="${E(p.id)}">Retirer</button>`}</div></details>`};
  $('resume').innerHTML=av+`<div class="card"><p class="mut">Total</p><p class="big">${tot?eur(tot):'À compléter'}</p><p class="mut" style="margin-top:4px">${tot?'Selon les montants que tu as notés. Ils ne suivent pas les cours.':'Ouvre un actif ci-dessous pour ajouter son montant.'}${tot&&sans?` ${sans} actif${sans>1?'s':''} sans montant, non compté${sans>1?'s':''}.`:''}</p>${tot?`<div class="pile">${types.map(([t,v])=>`<i style="flex:${v/tot} 1 0;background:${TEINTE[t]}"></i>`).join('')}</div>${types.map(([t,v])=>`<div class="part"><i style="background:${TEINTE[t]}"></i><span>${t}</span><b>${eur(v)}</b><span>${pc(v)}</span></div>`).join('')}`:''}</div>`
  +(tot?`<h2>Provenance</h2><div class="card">${zones.map(([z,v])=>`<div class="zone"><div><span>${E(z)}</span><span><b>${eur(v)}</b> · ${pc(v)}</span></div><i style="width:${v/tot*100}%"></i></div>`).join('')}${l.some(p=>p.id==='world'&&p.m)?'<p class="mut" style="margin-top:8px">Un ETF Monde contient surtout des entreprises américaines : il reste classé dans « Monde ».</p>':''}</div>`:'')
@@ -174,7 +223,8 @@ function suivi(){
  $('score').textContent=ok.length>=10?`Taux de réussite à 7 jours : ${Math.round(bon/ok.length*100)} % (${bon} sur ${ok.length}). Seul le sens est jugé, pas l'ampleur.`:`${ok.length} résultat${ok.length>1?'s':''} à 7 jours pour l'instant${ok.length?`, dont ${bon} juste${bon>1?'s':''}`:''}. Le taux de réussite s'affichera à partir de 10.`;
  $('bilan').innerHTML=D.bilan.slice(-20).reverse().map(b=>`<tr><td>${E(b.actif)}<br><span class="mut">${day(b.date)}</span></td><td class="${k(b.sens)}">${S[k(b.sens)][0]}</td><td>${juge(b,b.j1)}</td><td>${juge(b,b.j7)}</td></tr>`).join('');
 }
-const tout=()=>{const h=$('h-sug'),y=h.getBoundingClientRect().top;jour();porte();sugg();dec();suivi();$('code').value=pf.length?JSON.stringify(pf):'';if(!$('v-pf').hidden&&y<innerHeight&&y>-600)scrollBy(0,h.getBoundingClientRect().top-y)};
+let garde=false;
+const tout=()=>{const h=$('h-sug'),y=h.getBoundingClientRect().top;jour();porte();sugg();dec();suivi();$('code').value=pf.length?JSON.stringify(pf):'';if(garde)scrollBy(0,h.getBoundingClientRect().top-y)};
 let tm;const toast=(t,f)=>{undo=f;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!f;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,6000)};
 const change=(l,t)=>{const av=pf;pf=l;save();tout();toast(t,()=>{pf=av;save();tout()})};
 function ajoute(a,m){if(mien(a.id)&&!m)return toast(`${a.nom} est déjà dans ta liste`);change(mien(a.id)?pf.map(p=>p.id===a.id?{...p,m}:p):[...pf,{id:a.id,nom:a.nom,groupe:a.groupe,m:m||null,t:a.t||null,z:a.z||null}],`${a.nom} ${mien(a.id)?'mis à jour':'ajouté'}`)}
@@ -191,8 +241,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.mot){e.preventDefault();$('def').firstChild.innerHTML=`<b>${E(d.mot)}</b><br>${E(LEX[d.mot])}`;$('def').hidden=false;return}
  if(b.parentNode.id==='def'){$('def').hidden=true;return}
  if(d.voir){fj='Tout';jour();const c=$('c-'+d.voir);if(c){c.open=true;c.scrollIntoView({block:'start'});c.firstChild.focus({preventScroll:true})}return}
- if(d.add)ajoute(trouve(d.add));
+ if(d.add){garde=!!b.closest('#sug');ajoute(trouve(d.add));garde=false}
  if(d.del)change(pf.filter(p=>p.id!==d.del),'Actif retiré');
+ if(d.lune){const r=document.querySelector(`.av[data-id="${CSS.escape(d.lune)}"]`);if(r){r.open=true;r.scrollIntoView({block:'center'});r.firstChild.focus({preventScroll:true})}return}
  if(d.edit){edite=d.edit;ouverts.add(d.edit);porte();$('ed-m').focus();return}
  if(d.g){if(b.parentNode.id==='f-jour'){fj=d.g;jour()}else{fd=d.g;dec()}}});
 $('toast').lastChild.addEventListener('click',()=>{undo?.();$('toast').hidden=true});
