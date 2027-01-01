@@ -8,7 +8,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
-        versionName = '0.8'
+        versionName = '0.9'
     }
     signingConfigs {
         // Clé publique, réservée aux essais. La vraie clé du Play Store ne doit jamais être dans ce dépôt.
