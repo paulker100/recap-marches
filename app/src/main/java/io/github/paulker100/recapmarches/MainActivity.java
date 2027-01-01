@@ -31,7 +31,7 @@ public class MainActivity extends Activity {
         super.onCreate(etat);
         web = new WebView(this);
         FrameLayout cadre = new FrameLayout(this);
-        cadre.setBackgroundColor(0xFF141210);
+        cadre.setBackgroundColor(0xFF0A0A0A);
         cadre.addView(web);
         setContentView(cadre);
 

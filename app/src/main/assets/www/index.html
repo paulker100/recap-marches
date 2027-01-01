@@ -3,24 +3,23 @@
 <title>Récap des marchés</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:"Schibsted Grotesk";src:url(police.woff2) format("woff2");font-weight:400 900}
-:root{color-scheme:light dark;--bg:#e7e4df;--pan:#fff;--ink:#141210;--mut:#5d5750;--line:#d3cec6;--up:#0b6b3a;--dn:#b3261e;--upb:#dcf1e4;--dnb:#fbe1de;--nb:#ebe8e3}
-@media(prefers-color-scheme:dark){:root{--bg:#171513;--pan:#24211e;--ink:#f3efe9;--mut:#b3aba1;--line:#3b3632;--up:#5fd495;--dn:#ff8f84;--upb:#173525;--dnb:#43201d;--nb:#35312d}}
+@font-face{font-family:"Inter";src:url(police.woff2) format("woff2");font-weight:100 900}
+:root{color-scheme:dark;--bg:#0a0a0a;--pan:#171717;--ink:#ededed;--mut:#a8a8a8;--line:#303030;--up:#63d79a;--dn:#ff8a80;--upb:#14321f;--dnb:#3a1c1b;--nb:#2b2b2b}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
 main,header>div{max-width:760px;margin:auto;padding:0 16px}
-h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.2;margin:30px 0 12px}h3{font-size:18px;line-height:1.28}
+h1,h2,h3,p{margin:0}h2{font-size:23px;line-height:1.2;margin:30px 0 12px;font-weight:800;letter-spacing:-.4px}h3{font-size:18px;line-height:1.25;font-weight:800;letter-spacing:-.2px}
 a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
 .mut{color:var(--mut);font-size:14px}.hausse{color:var(--up)}.baisse{color:var(--dn)}.incertain{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-header{background:#141210;color:#f3efe9;padding:22px 0 24px}
-header p{color:#cfc8be}header h1{font-size:clamp(27px,7vw,40px);line-height:1.08;margin:8px 0 10px;text-wrap:balance}
-#vieux{background:#fbe1de;color:#7d1710;padding:8px 12px;border-radius:8px;margin-top:12px}
+header{background:var(--bg);color:#fff;padding:22px 0 8px}
+header p{color:var(--mut)}header h1{font-size:clamp(28px,7.2vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.8px;margin:8px 0 10px;text-wrap:balance}
+#vieux{background:var(--dnb);color:var(--dn);padding:8px 12px;border-radius:8px;margin-top:12px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 12px}
 .chips button,.btn{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--pan);border-radius:22px}
-.chips [aria-pressed=true],.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.card{background:var(--pan);border-radius:14px;margin-bottom:12px;padding:16px}
+.chips [aria-pressed=true],.btn.p{background:#fff;color:var(--bg);border-color:#fff;font-weight:700}
+.card{background:var(--pan);border:1px solid #262626;border-radius:14px;margin-bottom:12px;padding:16px}
 details.card{padding:0}summary{list-style:none;padding:16px;cursor:pointer}summary::-webkit-details-marker{display:none}
 .lab{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:700;margin-bottom:6px}
 .card h3+p{margin-top:6px}
@@ -53,12 +52,12 @@ textarea{padding:10px 14px;min-height:80px}label{display:block;font-size:14px;co
 .frise time{text-align:center;line-height:1.1;font-size:13px;color:var(--mut)}.frise time b{display:block;font-size:26px;color:var(--ink)}
 .frise .pt{width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--mut);margin:7px 4px 0;position:relative}
 .frise .moi .pt{background:var(--ink);border-color:var(--ink)}
-.frise .pro .ev{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px}.frise .pro .mut{color:inherit;opacity:.8}.frise .pro .pt{background:var(--up);border-color:var(--up)}
+.frise .pro .ev{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px}.frise .pro .mut{color:inherit;opacity:.8}.frise .pro .pt{background:#fff;border-color:#fff}
 .frise .dans{font-size:14px;font-weight:700}.frise .auj{padding-bottom:16px}.frise .auj .pt{background:var(--ink);border-color:var(--ink);margin-top:3px}
 .sug h3{font-size:15px;margin:14px 0 8px}.sug h3:first-child{margin-top:0}.sug div{display:flex;flex-wrap:wrap;gap:8px}.sug+.btn{margin-top:4px}
 nav{position:fixed;inset:auto 0 0;background:var(--pan);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:2}
 nav a{flex:1;max-width:190px;text-align:center;padding:18px 2px;text-decoration:none;font-weight:500;font-size:14px;color:var(--mut);border-top:3px solid transparent}
-nav [aria-current]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+nav [aria-current]{color:#fff;font-weight:700;border-color:#fff}
 </style></head><body>
 <header><div><p id="maj">Chargement du récap…</p><h1 id="titre">Récap des marchés</h1><p id="texte"></p><p id="vieux" hidden></p></div></header>
 <main>
