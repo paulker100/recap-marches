@@ -55,6 +55,14 @@ textarea{padding:10px 14px;min-height:80px}label{display:block;font-size:14px;co
 .frise .pro .ev{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px}.frise .pro .mut{color:inherit;opacity:.8}.frise .pro .pt{background:#fff;border-color:#fff}
 .frise .dans{font-size:14px;font-weight:700}.frise .auj{padding-bottom:16px}.frise .auj .pt{background:var(--ink);border-color:var(--ink);margin-top:3px}
 .sug h3{font-size:15px;margin:14px 0 8px}.sug h3:first-child{margin-top:0}.sug div{display:flex;flex-wrap:wrap;gap:8px}.sug+.btn{margin-top:4px}
+.pile{display:flex;gap:3px;height:14px;margin:16px 0 6px}.pile i{border-radius:4px;min-width:4px}
+.part{display:grid;grid-template-columns:14px minmax(0,1fr) auto 62px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.part:first-of-type{border:0}
+.part i{width:14px;height:14px;border-radius:4px}.part b,.part span:last-child{text-align:end}
+.zone{padding:8px 0}.zone div{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}.zone i{display:block;height:8px;border-radius:4px;background:#fff;margin-top:6px;min-width:4px}
+.cat{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:24px 0 10px}.cat h3{font-size:20px}.cat span{font-variant-numeric:tabular-nums}
+.av summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 0;border-top:1px solid var(--line)}.av:first-child summary{border:0}.av summary>:nth-child(2n){text-align:end;font-variant-numeric:tabular-nums}
+.av[open] summary{padding-bottom:8px}.av .in{padding-bottom:14px}.liste{padding-block:2px}
+.ed{display:flex;gap:8px;margin:6px 0 10px}.ed .btn{border-radius:12px;min-height:48px}
 nav{position:fixed;inset:auto 0 0;background:var(--pan);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:2}
 nav a{flex:1;max-width:190px;text-align:center;padding:18px 2px;text-decoration:none;font-weight:500;font-size:14px;color:var(--mut);border-top:3px solid transparent}
 nav [aria-current]{color:#fff;font-weight:700;border-color:#fff}
@@ -67,10 +75,12 @@ nav [aria-current]{color:#fff;font-weight:700;border-color:#fff}
 <div id="resume" style="padding-top:16px"></div>
 <h2>Ajouter un actif</h2>
 <form class="card" id="form"><label for="nom" style="margin-top:0">Actif (action, ETF, crypto…)</label><input id="nom" list="noms" autocomplete="off" placeholder="Ex. Bitcoin, LVMH, S&amp;P 500"><datalist id="noms"></datalist>
+<label for="montant">Combien il vaut aujourd'hui, en euros (facultatif)</label><input id="montant" inputmode="decimal" autocomplete="off" placeholder="Ex. 250">
+<div id="plus" hidden><label for="typ">Type</label><select id="typ"><option>Actions</option><option>ETF</option><option>Crypto</option><option>Autre</option></select><label for="pays">Provenance (facultatif)</label><input id="pays" list="zones" autocomplete="off" placeholder="Ex. France, États-Unis"><datalist id="zones"></datalist></div>
 <p id="err" class="baisse" role="alert" hidden style="margin-top:8px"></p><div class="two"><button class="btn p">Ajouter</button></div></form>
 <h2 id="h-sug">Suggestions</h2><p class="mut" style="margin:-6px 0 12px">Touche ceux que tu as déjà pour les ajouter.</p><div class="card sug" id="sug"></div>
 <div id="infos"></div>
-<details class="card" style="margin-top:28px"><summary><h3>Sauvegarder ou changer de téléphone</h3><p class="mut">Ta liste reste uniquement sur cet appareil. Personne d'autre ne le voit.</p></summary><div class="det"><p>Copie ce code et garde-le. Colle-le sur un autre appareil pour retrouver tes actifs.</p><textarea id="code" aria-label="Code de sauvegarde" spellcheck="false"></textarea><div class="two"><button class="btn" id="copier">Copier mon code</button><button class="btn" id="charger">Charger le code collé</button></div></div></details>
+<details class="card" style="margin-top:28px"><summary><h3>Sauvegarder ou changer de téléphone</h3><p class="mut">Ta liste et tes montants restent uniquement sur cet appareil. Personne d'autre ne le voit.</p></summary><div class="det"><p>Copie ce code et garde-le. Colle-le sur un autre appareil pour retrouver tes actifs.</p><textarea id="code" aria-label="Code de sauvegarde" spellcheck="false"></textarea><div class="two"><button class="btn" id="copier">Copier mon code</button><button class="btn" id="charger">Charger le code collé</button></div></div></details>
 </section>
 
 <section id="v-dec" hidden><div class="chips" id="f-dec"></div><input id="q" type="search" placeholder="Chercher un actif" aria-label="Chercher un actif"><p class="mut" style="margin:12px 0">Actifs absents de ta liste, les plus cités dans les infos d'abord. Information générale, pas un conseil personnalisé.</p><div id="dec"></div></section>
@@ -96,7 +106,7 @@ const un=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDig
 const amp=c=>{const a=AMP[c.actif];return a?`${{hausse:'+',baisse:'−'}[k(c.sens)]||'±'} ${un(a.bas)} à ${un(a.haut)} %`:''};
 const ampDet=l=>{const x=(l||[]).filter(c=>AMP[c.actif]);return x.length?`<div class="amp"><b>Ampleur possible sur une séance</b>${x.map(c=>`<div><span>${E(c.nom)}<br><span class="mut">Calculé sur ${AMP[c.actif].n} variations, jusqu'au ${day(AMP[c.actif].fin)}</span></span><b class="${k(c.sens)}">${amp(c)}</b></div>`).join('')}<p class="mut">Du mouvement quotidien habituel à celui d'une journée très agitée (1 sur 10 fait plus), si l'info joue dans ce sens. C'est un repère tiré du passé, pas une prévision : le cours peut bouger moins, plus, ou dans l'autre sens.</p></div>`:''};
 let D={cartes:[],suivi:[],calendrier:[],bilan:[],actifs:[]},A=[],fj='Tout',fd='Tout',undo;
-const propre=l=>{const vu=new Set();return (Array.isArray(l)?l:[]).filter(p=>p&&typeof p.id==='string'&&typeof p.nom==='string'&&!vu.has(p.id)&&vu.add(p.id)).slice(0,200).map(p=>({id:p.id.slice(0,60),nom:p.nom.slice(0,60),groupe:String(p.groupe||'Autre').slice(0,30)}))};
+const propre=l=>{const vu=new Set();return (Array.isArray(l)?l:[]).filter(p=>p&&typeof p.id==='string'&&typeof p.nom==='string'&&!vu.has(p.id)&&vu.add(p.id)).slice(0,200).map(p=>({id:p.id.slice(0,60),nom:p.nom.slice(0,60),groupe:String(p.groupe||'Autre').slice(0,30),m:Number.isFinite(p.m)&&p.m>0&&p.m<1e12?p.m:null,t:['ETF','Actions','Crypto','Autre'].includes(p.t)?p.t:null,z:p.z?String(p.z).slice(0,40):null}))};
 let pf=[],stock=true,vieuxFav=[];
 try{const s=localStorage.getItem('pf');if(s)pf=propre(JSON.parse(s));else vieuxFav=JSON.parse(localStorage.getItem('fav')||'[]')}catch{stock=false}
 const save=()=>{try{localStorage.setItem('pf',JSON.stringify(pf));stock=true}catch{stock=false}};
@@ -124,10 +134,23 @@ function jour(){
  const l=D.cartes.filter(c=>fj==='Tout'||c.concernes.some(x=>fj==='Mes actifs'?mien(x.actif):trouve(x.actif)?.groupe===fj));
  $('cartes').innerHTML=l.map(carte).join('')||'<p class="card">Aucune info importante dans cette catégorie pour le moment.</p>';
 }
+const PAYS={world:'Monde',stoxx600:'Europe',sp500:'États-Unis',nasdaq:'États-Unis',cac40:'France',airbus:'Europe',stellantis:'Europe',eem:'Pays émergents',chine:'Chine',alibaba:'Chine',taiwan:'Taïwan',tsmc:'Taïwan',inde:'Inde'};
+const PARG={'Actions US':'États-Unis',France:'France','Émergents':'Pays émergents',Crypto:'Crypto (sans pays)','Matières premières':'Matières premières',ETF:'Monde'};
+const fiche=p=>{const a=trouve(p.id);return {...p,a,t:a?type(a):p.t||'Autre',z:a?PAYS[a.id]||PARG[a.groupe]||'Non précisée':p.z||'Non précisée'}};
+const TEINTE={ETF:'#ffffff',Actions:'#9db7e8',Crypto:'#a78bda',Autre:'#6b6b6b'};
+const nombre=x=>{let t=x.replace(/[\s€]/g,'');t=/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)||/\..*,/.test(t)?t.replace(/\./g,'').replace(',','.'):t.replace(',','.');const n=Number(t);return t&&n>0&&n<1e12?Math.round(n*100)/100:null};
+const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
+let edite=null;const ouverts=new Set();
 function porte(){
- const touche=pf.filter(p=>cite(D.cartes,p.id).length),av=stock?'':'<p class="card baisse">Cet appareil bloque l\'enregistrement. Garde ton code de sauvegarde, plus bas.</p>';
- if(!pf.length){$('resume').innerHTML=av+`<div class="card"><h3>Note tes actifs pour voir les infos qui les concernent</h3><p>Touche une suggestion plus bas, ou cherche le tien.</p></div>`;$('infos').innerHTML='';return}
- $('resume').innerHTML=av+`<div class="card"><p>${touche.length} de tes ${pf.length} actif${pf.length>1?'s':''} concerné${touche.length>1?'s':''} par les infos du moment.</p></div><h2>Mes actifs</h2><div class="card">${pf.map(p=>{const a=trouve(p.id),l=[...cite(D.cartes,p.id),...cite(D.suivi,p.id)];return `<div class="pos"><div><b>${E(p.nom)}</b><br><span class="mut">${a?`${E(a.groupe)}`:'Pas encore couvert par le récap'}</span></div><div class="px">${E(a?.val||'')} ${pct(a?.var)}<br><span class="mut">${E(a?.quand||'')}</span></div><div class="acts">${l.map(c=>mini(c,p.id)).join('')}<button class="lk" data-del="${E(p.id)}">Retirer</button></div></div>`}).join('')}</div>`;
+ const av=stock?'':'<p class="card baisse">Cet appareil bloque l\'enregistrement. Garde ton code de sauvegarde, plus bas.</p>';
+ if(!pf.length){$('resume').innerHTML=av+'<div class="card"><h3>Note tes actifs pour voir tout ce que tu possèdes</h3><p>Touche une suggestion plus bas, ou cherche le tien. Ajoute les montants pour voir ton total et ta répartition.</p></div>';$('infos').innerHTML='';return}
+ const l=pf.map(fiche).sort((x,y)=>(y.m||0)-(x.m||0)),tot=l.reduce((n,p)=>n+(p.m||0),0),sans=l.filter(p=>!p.m).length,pc=v=>un(v/tot*100)+' %';
+ const par=c=>Object.entries(l.reduce((g,p)=>{if(p.m)g[p[c]]=(g[p[c]]||0)+p.m;return g},{})).sort((x,y)=>y[1]-x[1]);
+ const types=par('t'),zones=par('z');
+ const ligne=p=>{const n=[...cite(D.cartes,p.id),...cite(D.suivi,p.id)];return `<details class="av" data-id="${E(p.id)}" ${ouverts.has(p.id)||edite===p.id?'open':''}><summary><b>${E(p.nom)}</b><b>${p.m?eur(p.m):'—'}</b><span class="mut">${E(p.z)}${n.length?` · ${n.length} info${n.length>1?'s':''}`:''}</span><span class="mut">${p.m?pc(p.m):'sans montant'}</span></summary><div class="in">${p.a?.val?`<p class="mut">Dernier cours : ${E(p.a.val)} ${pct(p.a.var)} ${E(p.a.quand||'')}</p>`:''}${p.a?'':'<p class="mut">Pas encore couvert par le récap.</p>'}${n.map(c=>mini(c,p.id)).join('')}${edite===p.id?`<form class="ed" data-ed="${E(p.id)}"><input id="ed-m" aria-label="Montant en euros pour ${E(p.nom)}" inputmode="decimal" autocomplete="off" placeholder="Montant en euros" value="${p.m?String(p.m).replace('.',','):''}"><button class="btn p">OK</button></form>`:`<button class="lk" data-edit="${E(p.id)}">${p.m?'Modifier le montant':'Ajouter un montant'}</button><button class="lk" data-del="${E(p.id)}">Retirer</button>`}</div></details>`};
+ $('resume').innerHTML=av+`<div class="card"><p class="mut">Total</p><p class="big">${tot?eur(tot):'À compléter'}</p><p class="mut" style="margin-top:4px">${tot?'Selon les montants que tu as notés. Ils ne suivent pas les cours.':'Ouvre un actif ci-dessous pour ajouter son montant.'}${tot&&sans?` ${sans} actif${sans>1?'s':''} sans montant, non compté${sans>1?'s':''}.`:''}</p>${tot?`<div class="pile">${types.map(([t,v])=>`<i style="flex:${v/tot} 1 0;background:${TEINTE[t]}"></i>`).join('')}</div>${types.map(([t,v])=>`<div class="part"><i style="background:${TEINTE[t]}"></i><span>${t}</span><b>${eur(v)}</b><span>${pc(v)}</span></div>`).join('')}`:''}</div>`
+ +(tot?`<h2>Provenance</h2><div class="card">${zones.map(([z,v])=>`<div class="zone"><div><span>${E(z)}</span><span><b>${eur(v)}</b> · ${pc(v)}</span></div><i style="width:${v/tot*100}%"></i></div>`).join('')}${l.some(p=>p.id==='world'&&p.m)?'<p class="mut" style="margin-top:8px">Un ETF Monde contient surtout des entreprises américaines : il reste classé dans « Monde ».</p>':''}</div>`:'')
+ +'<h2>Tout ce que je possède</h2><p class="mut" style="margin:-6px 0 0">Touche un actif pour voir le détail ou changer son montant.</p>'+['ETF','Actions','Crypto','Autre'].map(t=>{const x=l.filter(p=>p.t===t),v=x.reduce((n,p)=>n+(p.m||0),0);return x.length?`<div class="cat"><h3>${t}</h3><span class="mut">${x.length} actif${x.length>1?'s':''}${v?` · ${eur(v)}`:''}</span></div><div class="card liste">${x.map(ligne).join('')}</div>`:''}).join('');
  const c=D.cartes.filter(c=>c.concernes.some(x=>mien(x.actif)));
  $('infos').innerHTML=c.length?'<h2>Les infos qui te concernent</h2>'+c.map(carte).join(''):'';
 }
@@ -154,18 +177,23 @@ function suivi(){
 const tout=()=>{const h=$('h-sug'),y=h.getBoundingClientRect().top;jour();porte();sugg();dec();suivi();$('code').value=pf.length?JSON.stringify(pf):'';if(!$('v-pf').hidden&&y<innerHeight&&y>-600)scrollBy(0,h.getBoundingClientRect().top-y)};
 let tm;const toast=(t,f)=>{undo=f;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!f;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,6000)};
 const change=(l,t)=>{const av=pf;pf=l;save();tout();toast(t,()=>{pf=av;save();tout()})};
-function ajoute(a){if(mien(a.id))return toast(`${a.nom} est déjà dans ta liste`);change([...pf,{id:a.id,nom:a.nom,groupe:a.groupe}],`${a.nom} ajouté`)}
+function ajoute(a,m){if(mien(a.id)&&!m)return toast(`${a.nom} est déjà dans ta liste`);change(mien(a.id)?pf.map(p=>p.id===a.id?{...p,m}:p):[...pf,{id:a.id,nom:a.nom,groupe:a.groupe,m:m||null,t:a.t||null,z:a.z||null}],`${a.nom} ${mien(a.id)?'mis à jour':'ajouté'}`)}
+const cherche=n=>{const l=A.filter(a=>norm(a.nom).includes(norm(n)));return [A.find(a=>norm(a.nom)===norm(n)||a.id===norm(n))||(l.length===1?l[0]:null),l]};
+$('nom').addEventListener('input',()=>{const n=$('nom').value.trim();$('plus').hidden=!n||cherche(n)[1].length>0||!!cherche(n)[0]});
+$('resume').addEventListener('toggle',e=>{const i=e.target.dataset?.id;if(i)e.target.open?ouverts.add(i):ouverts.delete(i)},true);
+$('resume').addEventListener('submit',e=>{const i=e.target.dataset.ed;if(!i)return;e.preventDefault();const t=$('ed-m').value.trim(),m=nombre(t);if(t&&!m)return toast('Écris un montant positif, par exemple 250.');edite=null;change(pf.map(p=>p.id===i?{...p,m}:p),m?'Montant enregistré':'Montant retiré')});
 $('form').addEventListener('submit',e=>{e.preventDefault();const n=$('nom').value.trim(),er=x=>{$('err').textContent=x;$('err').hidden=!x};
- if(!n)return er('Écris le nom d\'un actif.');er('');
- const l=A.filter(a=>norm(a.nom).includes(norm(n))),a=A.find(a=>norm(a.nom)===norm(n)||a.id===norm(n))||(l.length===1?l[0]:null);
+ const t=$('montant').value.trim(),m=nombre(t);if(!n)return er('Écris le nom d\'un actif.');if(t&&!m)return er('Écris un montant positif, par exemple 250.');er('');
+ const [a,l]=cherche(n);
  if(!a&&l.length>1)return er(`Précise lequel : ${l.map(x=>x.nom).join(', ')}.`);
- ajoute(a||{id:'perso-'+norm(n).replace(/[^a-z0-9]+/g,'-'),nom:n,groupe:'Autre'});e.target.reset()});
+ ajoute(a||{id:'perso-'+norm(n).replace(/[^a-z0-9]+/g,'-'),nom:n,groupe:'Autre',t:$('typ').value,z:$('pays').value.trim()||null},m);$('plus').hidden=true;e.target.reset()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.mot){e.preventDefault();$('def').firstChild.innerHTML=`<b>${E(d.mot)}</b><br>${E(LEX[d.mot])}`;$('def').hidden=false;return}
  if(b.parentNode.id==='def'){$('def').hidden=true;return}
  if(d.voir){fj='Tout';jour();const c=$('c-'+d.voir);if(c){c.open=true;c.scrollIntoView({block:'start'});c.firstChild.focus({preventScroll:true})}return}
  if(d.add)ajoute(trouve(d.add));
  if(d.del)change(pf.filter(p=>p.id!==d.del),'Actif retiré');
+ if(d.edit){edite=d.edit;ouverts.add(d.edit);porte();$('ed-m').focus();return}
  if(d.g){if(b.parentNode.id==='f-jour'){fj=d.g;jour()}else{fd=d.g;dec()}}});
 $('toast').lastChild.addEventListener('click',()=>{undo?.();$('toast').hidden=true});
 $('q').addEventListener('input',dec);
@@ -174,7 +202,7 @@ $('charger').addEventListener('click',()=>{try{const l=propre(JSON.parse($('code
 function vue(){const V=['jour','pf','dec','suivi'],v=V[['#jour','#mes-actifs','#decouvrir','#suivi-projets'].indexOf(location.hash)]||'jour';
  V.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach((a,i)=>V[i]===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
 addEventListener('keydown',e=>{if(e.key==='Escape')$('def').hidden=true});addEventListener('hashchange',()=>{$('def').hidden=true;vue()});vue();
-const champs=['nom','q'],hot=window.claude?.hot;hot?.snapshot?.(()=>Object.fromEntries(champs.map(i=>[i,$(i).value])));
+const champs=['nom','montant','pays','q'],hot=window.claude?.hot;hot?.snapshot?.(()=>Object.fromEntries(champs.map(i=>[i,$(i).value])));
 const remet=d=>{champs.forEach(i=>{if(d?.[i])$(i).value=d[i]});dec()};hot?.ready?hot.ready(remet):remet(hot?.data);
 const lit=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 // Le récap vient d'Internet ; sinon la dernière copie lue, sinon celle livrée avec l'appli.
@@ -188,6 +216,7 @@ const recap=async()=>{const l=(await Promise.allSettled(SRC.map(enLigne))).filte
 Promise.all([recap(),lit('catalogue.json').catch(()=>[]),lit('amplitude.json').catch(()=>({}))]).then(([d,c,am])=>{D=d;AMP=am.actifs||{};const m=new Date(d.maj);
  A=[...c.map(x=>({...x,...d.actifs.find(a=>a.id===x.id)})),...d.actifs.filter(a=>!c.some(x=>x.id===a.id))];
  if(!pf.length&&Array.isArray(vieuxFav)&&vieuxFav.length){pf=vieuxFav.map(trouve).filter(Boolean).map(a=>({id:a.id,nom:a.nom,groupe:a.groupe}));if(pf.length)save()}
+ $('zones').innerHTML=[...new Set([...Object.values(PAYS),...Object.values(PARG)])].sort().map(z=>`<option value="${E(z)}">`).join('');
  $('noms').innerHTML=A.map(a=>`<option value="${E(a.nom)}">`).join('');
  $('maj').textContent='Mis à jour '+m.toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
  $('titre').textContent=d.ambiance.titre;$('texte').innerHTML=M(d.ambiance.texte);
