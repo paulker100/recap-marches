@@ -1,9 +1,9 @@
 {
-  "maj": "2027-01-01T17:55:00+01:00",
+  "maj": "2027-01-01T20:50:11+01:00",
   "ambiance": {
     "sens": "incertain",
-    "titre": "Tension à Ormuz, ventes record de puces en Corée",
-    "texte": "Les Bourses de Paris et de New York sont fermées. L'Iran signale quatre nouveaux pétroliers en feu, et le Bitcoin recule d'environ 3 % sur 24 h."
+    "titre": "Tension à Ormuz, Pékin promet de riposter",
+    "texte": "Les Bourses de Paris et de New York sont fermées jusqu'à lundi. L'Iran signale quatre nouveaux pétroliers en feu, et la Chine annonce des contre-mesures après deux lois américaines."
   },
   "cartes": [
     {
@@ -32,7 +32,7 @@
       "horizon": "Quelques jours",
       "confiance": "Moyenne",
       "prix": "La peur d'une frappe, oui, après le bond de jeudi. Les incidents de vendredi, probablement pas encore",
-      "pourquoi": "Le Brent a clôturé à 90,33 $ jeudi (+7,1 %) et le pétrole américain à 80,87 $ (+5,9 %). Vendredi, les forces iraniennes ont annoncé que quatre pétroliers avaient pris feu après avoir touché des mines : trois à l'est du détroit, un au nord d'une île d'Oman. Ce bilan vient de Téhéran et n'est pas confirmé de source indépendante. Des explosions ont aussi été signalées dans la nuit à Bandar Abbas et Qeshm ; les États-Unis et l'Iran démentent toute frappe. Trump a dit que rien n'était imminent, sans écarter de nouvelles frappes. Dimanche, Téhéran doit recevoir les ministres du Qatar, de la Turquie, de l'Arabie saoudite, de l'Égypte et du Pakistan, ce qui pourrait apaiser les prix. En Inde, gros importateur, le Nifty 50 a limité sa perte à 0,14 %, à 25 275,50.",
+      "pourquoi": "Le Brent a clôturé à 90,33 $ jeudi (+7,1 %) et le pétrole américain à 80,87 $ (+5,9 %). Vendredi, les forces iraniennes ont annoncé que quatre pétroliers avaient pris feu après avoir touché des mines : trois à l'est du détroit, un au nord d'une île d'Oman. Ce bilan vient de Téhéran et n'est pas confirmé de source indépendante ; Washington a déjà contesté des annonces iraniennes du même type. Un centre maritime dirigé par les États-Unis compte toutefois au moins 22 navires touchés depuis le 1er décembre. Des explosions ont aussi été signalées dans la nuit à Bandar Abbas et Qeshm ; les États-Unis et l'Iran démentent toute frappe. Trump a dit que rien n'était imminent, sans écarter de nouvelles frappes. Dimanche, Téhéran doit recevoir les ministres du Qatar, de la Turquie, de l'Arabie saoudite, de l'Égypte et du Pakistan, ce qui pourrait apaiser les prix. En Inde, gros importateur, le Nifty 50 a limité sa perte à 0,14 %, à 25 275,50.",
       "invalide": "Un apaisement après la réunion de dimanche, ou un retour du Brent sous 84,32 $, sa clôture de mercredi, effacerait le bond de jeudi. Une frappe confirmée relancerait au contraire la hausse.",
       "sources": [
         {
@@ -58,9 +58,13 @@
         {
           "t": "HDFC Sky, clôture de la Bourse indienne",
           "u": "https://hdfcsky.com/news/market-close-report-today-january-1-2027-sensex-nifty-edge-lower-on-first-trading-day-of-2027-as-oil-boils"
+        },
+        {
+          "t": "IBTimes Australia, navires touchés et trafic à Ormuz",
+          "u": "https://www.ibtimes.com.au/iran-claims-more-tankers-hit-strait-hormuz-1882588"
         }
       ],
-      "offre": "Côté offre, environ 43 millions de barils iraniens sont bloqués dans le Golfe, selon Kpler. Dans l'autre sens, les réserves américaines de brut ont augmenté de 5 millions de barils en une semaine. La hausse vient donc surtout de la crainte de livraisons bloquées."
+      "offre": "Côté offre, environ 43 millions de barils iraniens sont bloqués dans le Golfe, selon Kpler. Dans l'autre sens, les réserves américaines de brut ont augmenté de 5 millions de barils en une semaine. La hausse vient donc surtout de la crainte de livraisons bloquées. Environ 406 navires attendaient dans les eaux voisines jeudi matin, pour environ 39 passages par jour du 27 au 30 décembre."
     },
     {
       "id": "coree-puces",
@@ -172,8 +176,8 @@
       "id": "puces-micron",
       "date": "2027-01-01",
       "sens": "baisse",
-      "titre": "Puces d'IA : la loi américaine entre en vigueur",
-      "resume": "Les puces d'IA les plus avancées ne pourront plus être vendues à la Chine. Pékin promet une riposte, sans mesure précise.",
+      "titre": "Puces et voitures : Pékin promet de riposter aux États-Unis",
+      "resume": "Deux lois américaines visent les puces d'IA vendues à la Chine et les voitures chinoises. Pékin promet une riposte, sans la détailler.",
       "concernes": [
         {
           "actif": "nvidia",
@@ -203,9 +207,9 @@
       ],
       "horizon": "Jusqu'au 10 janvier au moins",
       "confiance": "Moyenne",
-      "prix": "En grande partie, la loi est connue depuis le 21 décembre. Une riposte chinoise forte ne l'est pas",
-      "pourquoi": "La loi s'applique ce 1er janvier selon la plupart des sources, au 2 janvier selon Bloomberg. Elle porte les amendes à 1,2 M$ par infraction, contre environ 374 000 $, et prévoit 150 jours pour encadrer les ventes de machines à fabriquer des puces. Pékin a promis des contre-mesures fermes ; aucune mesure précise n'a été trouvée à ce stade. Jeudi, Micron a perdu 2,61 %, Broadcom 1,74 %, AMD 1,41 % et Nvidia 1,33 % à 134,85 $. Prochain test : le 10 janvier, fin de la pause chinoise sur ses contrôles élargis des terres rares. Une prolongation simple serait un signe d'apaisement, un retard ou des conditions un signe de tension. L'effet direct sur Nvidia pourrait rester limité, car ses prévisions excluent déjà les centres de données chinois.",
-      "invalide": "Une application souple de la loi, ou une prolongation sans condition de la pause chinoise sur les terres rares.",
+      "prix": "En grande partie, les deux lois étaient attendues. Une riposte chinoise forte ne l'est pas",
+      "pourquoi": "La loi sur les puces s'applique ce 1er janvier selon la plupart des sources, au 2 janvier selon Bloomberg. Elle porte les amendes à 1,2 M$ par infraction, contre environ 374 000 $, et prévoit 150 jours pour encadrer les ventes de machines à fabriquer des puces. Une autre loi, signée mercredi par Trump, interdit pour 15 ans l'importation, la fabrication et la vente aux États-Unis de voitures liées à la Chine. Son effet direct paraît limité, car BYD ou NIO n'y vendent pas de voitures particulières. Pékin promet des contre-mesures, sans date ni contenu précis. Jeudi, Micron a perdu 2,61 %, Broadcom 1,74 %, AMD 1,41 % et Nvidia 1,33 % à 134,85 $. Prochain test : le 10 janvier, fin de la pause chinoise sur ses contrôles élargis des terres rares. Une prolongation simple serait un signe d'apaisement, un retard ou des conditions un signe de tension. L'effet direct sur Nvidia pourrait rester limité, car ses prévisions excluent déjà les centres de données chinois.",
+      "invalide": "Une application souple des lois, une riposte chinoise symbolique, ou une prolongation sans condition de la pause sur les terres rares.",
       "sources": [
         {
           "t": "Santa Maria Times (AP), clôture du 31 décembre",
@@ -234,6 +238,18 @@
         {
           "t": "ROIC, contenu de la loi et réaction chinoise",
           "u": "https://www.roic.ai/news/us-chip-export-curbs-set-to-become-law-without-trumps-signature-01-01-2027"
+        },
+        {
+          "t": "ABC News (AP), loi sur les voitures chinoises",
+          "u": "https://abcnews.com/Business/wireStory/trump-signs-bill-banning-chinese-autos-us-15-139280257"
+        },
+        {
+          "t": "Yahoo Finance, contenu de la loi et constructeurs chinois",
+          "u": "https://finance.yahoo.com/markets/stocks/articles/trump-signs-15-u-ban-190649589.html"
+        },
+        {
+          "t": "World Today Journal, riposte promise par Pékin",
+          "u": "https://world-today-journal.com/trump-signs-ban-chinese-vehicles-through-2042-chinas-commerce/"
         }
       ]
     },
@@ -242,7 +258,7 @@
       "date": "2027-01-01",
       "sens": "incertain",
       "titre": "Bitcoin reste sous 50 000 $ après son bond effacé",
-      "resume": "Il évolue autour de 49 000 à 49 500 $, soit environ -3 % en 24 h. Ethereum résiste mieux et reste presque stable.",
+      "resume": "Il évolue autour de 49 100 $ vendredi soir, presque stable sur 24 h. Ethereum fait un peu mieux, avec environ +2 %.",
       "concernes": [
         {
           "actif": "btc",
@@ -263,7 +279,7 @@
       "horizon": "Quelques jours",
       "confiance": "Faible",
       "prix": "Oui, le mouvement est déjà visible dans les cours",
-      "pourquoi": "Bitcoin avait dépassé 51 000 $ jeudi avant de redescendre, avec un plus bas proche de 48 950 $ sur 24 h. La crainte de frappes en Iran, le pétrole plus cher et la hausse des taux américains sont cités pour expliquer ce recul ; ce lien reste une interprétation. Environ 102,5 M$ de paris sur le Bitcoin ont été fermés de force en 24 h, dont 88 % misaient sur une hausse. Ethereum vaut environ 1 613 $ (-0,3 %) et Solana 60,72 $ (-2 %). Pendant les fêtes, les échanges peuvent être réduits et les mouvements plus brusques.",
+      "pourquoi": "Bitcoin avait dépassé 51 000 $ jeudi avant de redescendre, avec un plus bas proche de 48 750 $ sur 24 h. La crainte de frappes en Iran, le pétrole plus cher et la hausse des taux américains sont cités pour expliquer ce recul ; ce lien reste une interprétation. Environ 102,5 M$ de paris sur le Bitcoin ont été fermés de force sur les 24 h arrêtées vendredi matin, dont 88 % misaient sur une hausse. Ethereum vaut environ 1 618 $ (+2,3 %). Sur l'ensemble de 2026, le Bitcoin a perdu environ 44 %. Pendant les fêtes, les échanges peuvent être réduits et les mouvements plus brusques.",
       "invalide": "Un retour durable au-dessus de 51 600 $ relancerait la hausse. Un passage sous 48 200 $ effacerait tout le bond.",
       "sources": [
         {
@@ -293,6 +309,10 @@
         {
           "t": "CoinGecko, Solana",
           "u": "https://www.coingecko.com/en/coins/solana"
+        },
+        {
+          "t": "The Crypto Desk, bilan 2026 et liquidations",
+          "u": "https://thecryptodesk.substack.com/p/the-crypto-desk-friday-01-january"
         }
       ],
       "offre": "Les fonds cotés Bitcoin américains ont perdu environ 32 M$ le 31 décembre, après avoir reçu environ 53 M$ la veille. Les vendeurs l'ont aussi emporté sur l'ensemble de 2026, avec environ 7,3 Md$ de retraits nets."
@@ -631,7 +651,7 @@
   "calendrier": [
     {
       "date": "2027-01-02",
-      "titre": "Livraisons de Tesla au 4e trimestre, date probable mais non confirmée",
+      "titre": "Livraisons de Tesla au 4e trimestre, date attendue (prévision moyenne : 481 871 véhicules)",
       "actifs": "Tesla"
     },
     {
@@ -838,17 +858,17 @@
       "id": "btc",
       "nom": "Bitcoin",
       "groupe": "Crypto",
-      "val": "49 490,96 $",
-      "var": -2.8,
-      "quand": "1er janv., vers 15 h"
+      "val": "49 107,16 $",
+      "var": -0.4,
+      "quand": "1er janv., en soirée"
     },
     {
       "id": "eth",
       "nom": "Ethereum",
       "groupe": "Crypto",
-      "val": "1 612,98 $",
-      "var": -0.3,
-      "quand": "1er janv., en journée"
+      "val": "1 617,66 $",
+      "var": 2.3,
+      "quand": "1er janv., vers 19 h 10"
     },
     {
       "id": "sol",
