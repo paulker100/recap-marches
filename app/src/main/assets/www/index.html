@@ -47,6 +47,15 @@ textarea{padding:10px 14px;min-height:80px}label{display:block;font-size:14px;co
 .pos .acts{grid-column:1/-1}.big{font-size:32px;font-weight:700;line-height:1.1}
 .bar{margin-top:12px;font-size:14px}.bar div{display:flex;justify-content:space-between}.bar i{display:block;height:10px;border-radius:5px;background:var(--ink);margin-top:4px;min-width:3px}
 #toast{position:fixed;inset:auto 16px 84px;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 16px;display:flex;justify-content:space-between;align-items:center;min-height:48px;z-index:3}
+.frise{list-style:none;margin:0;padding:0}
+.frise li{display:grid;grid-template-columns:54px 24px minmax(0,1fr);gap:0 8px;position:relative;padding-bottom:22px}
+.frise li::before{content:"";position:absolute;left:73px;top:8px;bottom:-8px;width:3px;background:var(--line)}.frise li:last-child::before{display:none}
+.frise time{text-align:center;line-height:1.1;font-size:13px;color:var(--mut)}.frise time b{display:block;font-size:26px;color:var(--ink)}
+.frise .pt{width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--mut);margin:7px 4px 0;position:relative}
+.frise .moi .pt{background:var(--ink);border-color:var(--ink)}
+.frise .pro .ev{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px}.frise .pro .mut{color:inherit;opacity:.8}.frise .pro .pt{background:var(--up);border-color:var(--up)}
+.frise .dans{font-size:14px;font-weight:700}.frise .auj{padding-bottom:16px}.frise .auj .pt{background:var(--ink);border-color:var(--ink);margin-top:3px}
+.sug h3{font-size:15px;margin:14px 0 8px}.sug h3:first-child{margin-top:0}.sug div{display:flex;flex-wrap:wrap;gap:8px}.sug+.btn{margin-top:4px}
 nav{position:fixed;inset:auto 0 0;background:var(--pan);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:2}
 nav a{flex:1;max-width:190px;text-align:center;padding:18px 2px;text-decoration:none;font-weight:500;font-size:14px;color:var(--mut);border-top:3px solid transparent}
 nav [aria-current]{color:var(--ink);font-weight:700;border-color:var(--ink)}
@@ -60,20 +69,21 @@ nav [aria-current]{color:var(--ink);font-weight:700;border-color:var(--ink)}
 <h2>Ajouter un actif</h2>
 <form class="card" id="form"><label for="nom" style="margin-top:0">Actif (action, ETF, crypto…)</label><input id="nom" list="noms" autocomplete="off" placeholder="Ex. Bitcoin, LVMH, S&amp;P 500"><datalist id="noms"></datalist>
 <p id="err" class="baisse" role="alert" hidden style="margin-top:8px"></p><div class="two"><button class="btn p">Ajouter</button></div></form>
+<h2 id="h-sug">Suggestions</h2><p class="mut" style="margin:-6px 0 12px">Touche ceux que tu as déjà pour les ajouter.</p><div class="card sug" id="sug"></div>
 <div id="infos"></div>
 <details class="card" style="margin-top:28px"><summary><h3>Sauvegarder ou changer de téléphone</h3><p class="mut">Ta liste reste uniquement sur cet appareil. Personne d'autre ne le voit.</p></summary><div class="det"><p>Copie ce code et garde-le. Colle-le sur un autre appareil pour retrouver tes actifs.</p><textarea id="code" aria-label="Code de sauvegarde" spellcheck="false"></textarea><div class="two"><button class="btn" id="copier">Copier mon code</button><button class="btn" id="charger">Charger le code collé</button></div></div></details>
 </section>
 
 <section id="v-dec" hidden><div class="chips" id="f-dec"></div><input id="q" type="search" placeholder="Chercher un actif" aria-label="Chercher un actif"><p class="mut" style="margin:12px 0">Actifs absents de ta liste, les plus cités dans les infos d'abord. Information générale, pas un conseil personnalisé.</p><div id="dec"></div></section>
 
-<section id="v-suivi" hidden><h2>Projets annoncés</h2><div id="suivi"></div><h2>Prochaines dates</h2><div class="card" id="cal"></div>
+<section id="v-suivi" hidden><h2>Les dates à venir</h2><ol class="frise" id="cal"></ol><h2>Projets annoncés</h2><div id="suivi"></div>
 <h2>Bilan des prévisions</h2><div class="card"><p id="score" style="margin-bottom:10px"></p><table><thead><tr><th>Actif<th>Prévu<th>Séance +1<th>Jour +7</tr></thead><tbody id="bilan"></tbody></table></div></section>
 </main>
 <div id="toast" role="status" hidden><span></span><button class="lk" style="padding:0">Annuler</button></div>
 <div id="def" role="status" hidden><p></p><button class="lk">Fermer</button></div>
 <nav aria-label="Onglets"><a href="#jour">Aujourd'hui</a><a href="#mes-actifs">Mes actifs</a><a href="#decouvrir">Découvrir</a><a href="#suivi-projets">À surveiller</a></nav>
 <script>{
-const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/ (?=[$€%:;?!»])/g,'\u00a0').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/ (?=[$€%:;?!»]|h\b)|(?<=\d h) (?=\d)/g,'\u00a0').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S={hausse:['↗','Positif'],baisse:['↘','Négatif'],incertain:['→','Incertain']},k=s=>S[s]?s:'incertain';
 const day=(d,o={day:'numeric',month:'short'})=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',o);
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -99,6 +109,12 @@ const projet=p=>`<article class="card"><h3>${E(p.titre)}</h3><div class="steps">
 const mini=(c,id)=>{const s=k(c.concernes.find(x=>x.actif===id)?.sens);return `<p><span class="${s}">${S[s].join(' ')}</span> : ${E(c.titre)}${c.etape!=null?' (projet)':''}</p>`};
 const chips=(el,l,v)=>$(el).innerHTML=l.map(x=>`<button aria-pressed="${x===v}" data-g="${E(x)}">${E(x)}</button>`).join('');
 const groupes=()=>[...new Set(A.map(a=>a.groupe))],trouve=id=>A.find(a=>a.id===id);
+const FONDS=['cac40','eem','chine','taiwan','inde'],type=a=>a.groupe==='Crypto'?'Crypto':a.groupe==='ETF'||a.groupe==='Matières premières'||FONDS.includes(a.id)?'ETF':'Actions',TYPES=['ETF','Actions','Crypto'];
+const TOP=['world','sp500','nasdaq','cac40','eem','or','nvidia','apple','tesla','microsoft','lvmh','totalenergies','airbus','btc','eth','sol','xrp','bnb'];
+function sugg(){
+ const rang=a=>{const i=TOP.indexOf(a.id);return i<0?99:i};
+ $('sug').innerHTML=TYPES.map(t=>{const l=A.filter(a=>type(a)===t&&!mien(a.id)).sort((x,y)=>rang(x)-rang(y)).slice(0,6);return l.length?`<h3>${t}</h3><div>${l.map(a=>`<button class="btn" data-add="${E(a.id)}">+ ${E(a.nom)}</button>`).join('')}</div>`:''}).join('')||'<p>Tu as déjà ajouté tous les actifs proposés.</p>';
+}
 function pourtoi(){
  const l=D.cartes.map(c=>({c,x:c.concernes.filter(x=>mien(x.actif))})).filter(o=>o.x.length),n=pf.length;$('pourtoi').hidden=false;
  $('pourtoi').innerHTML='<h2>L\'essentiel pour toi</h2>'+(!n?'<p>Note tes actifs pour voir ici ce qui les concerne.</p><div class="two"><a class="btn p" href="#mes-actifs" style="display:inline-flex;align-items:center;text-decoration:none">Ajouter mes actifs</a></div>':!l.length?`<p>Aucune info importante trouvée sur ${n>1?`tes ${n} actifs`:'ton actif'} pour le moment.</p>`:l.slice(0,3).map(({c,x})=>{const s=new Set(x.map(y=>k(y.sens))),t=s.size===1?[...s][0]:'incertain';return `<button data-voir="${E(c.id)}"><b class="${t}">${S[t][0]}</b><span><b>${x.map(y=>E(y.nom)).join(', ')}</b><br>${E(c.titre)}</span></button>`}).join('')+(l.length>3?`<p class="mut" style="margin-top:12px">Et ${l.length-3} autre${l.length>4?'s':''} plus bas.</p>`:''));
@@ -111,28 +127,32 @@ function jour(){
 }
 function porte(){
  const touche=pf.filter(p=>cite(D.cartes,p.id).length),av=stock?'':'<p class="card baisse">Cet appareil bloque l\'enregistrement. Garde ton code de sauvegarde, plus bas.</p>';
- if(!pf.length){$('resume').innerHTML=av+`<div class="card"><h3>Note tes actifs pour voir les infos qui les concernent</h3><p>Commence par un actif courant, ou cherche le tien ci-dessous.</p><div class="two">${['btc','eth','world','sp500','nvidia','cac40'].map(trouve).filter(Boolean).map(a=>`<button class="btn" data-add="${E(a.id)}">+ ${E(a.nom)}</button>`).join('')}</div></div>`;$('infos').innerHTML='';return}
+ if(!pf.length){$('resume').innerHTML=av+`<div class="card"><h3>Note tes actifs pour voir les infos qui les concernent</h3><p>Touche une suggestion plus bas, ou cherche le tien.</p></div>`;$('infos').innerHTML='';return}
  $('resume').innerHTML=av+`<div class="card"><p>${touche.length} de tes ${pf.length} actif${pf.length>1?'s':''} concerné${touche.length>1?'s':''} par les infos du moment.</p></div><h2>Mes actifs</h2><div class="card">${pf.map(p=>{const a=trouve(p.id),l=[...cite(D.cartes,p.id),...cite(D.suivi,p.id)];return `<div class="pos"><div><b>${E(p.nom)}</b><br><span class="mut">${a?`${E(a.groupe)} · risque ${E((a.risque||'non renseigné').toLowerCase())}`:'Pas encore couvert par le récap'}</span></div><div class="px">${E(a?.val||'')} ${pct(a?.var)}<br><span class="mut">${E(a?.quand||'')}</span></div><div class="acts">${l.map(c=>mini(c,p.id)).join('')}<button class="lk" data-del="${E(p.id)}">Retirer</button></div></div>`}).join('')}</div>`;
  const c=D.cartes.filter(c=>c.concernes.some(x=>mien(x.actif)));
  $('infos').innerHTML=c.length?'<h2>Les infos qui te concernent</h2>'+c.map(carte).join(''):'';
 }
 function dec(){
- chips('f-dec',['Tout',...groupes()],fd);
+ chips('f-dec',['Tout',...TYPES],fd);
  const q=norm($('q').value),n=a=>cite(D.cartes,a.id).length*2+cite(D.suivi,a.id).length;
- const l=A.filter(a=>!mien(a.id)&&(fd==='Tout'||a.groupe===fd)&&norm(a.nom).includes(q)).sort((a,b)=>n(b)-n(a));
- const nouv=new Set(pf.map(p=>p.groupe));
- $('dec').innerHTML=l.map(a=>{const i=[...cite(D.cartes,a.id),...cite(D.suivi,a.id)];return `<details class="card"><summary><div class="lab"><span class="mut">${E(a.groupe)} · risque ${E((a.risque||'non renseigné').toLowerCase())}</span><span>${pct(a.var)}</span></div><h3>${E(a.nom)}</h3><p>${E(a.desc||'')}</p><div class="more"></div></summary><div class="det">${a.val?`<p><b>Dernier cours :</b> ${E(a.val)} (${E(a.quand)})</p>`:'<p class="mut">Cours non disponible dans ce récap.</p>'}${pf.length&&!nouv.has(a.groupe)?'<p>Cette catégorie est absente de ta liste.</p>':''}${i.length?i.map(c=>mini(c,a.id)).join(''):'<p>Aucune info importante en ce moment.</p>'}<button class="btn" data-add="${E(a.id)}">Ajouter à mes actifs</button></div></details>`}).join('')||'<p class="card">Aucun actif trouvé.</p>';
+ const l=A.filter(a=>!mien(a.id)&&(fd==='Tout'||type(a)===fd)&&norm(a.nom).includes(q)).sort((a,b)=>n(b)-n(a));
+ const nouv=new Set(pf.map(p=>trouve(p.id)).filter(Boolean).map(type));
+ $('dec').innerHTML=l.map(a=>{const i=[...cite(D.cartes,a.id),...cite(D.suivi,a.id)];return `<details class="card"><summary><div class="lab"><span class="mut">${type(a)} · risque ${E((a.risque||'non renseigné').toLowerCase())}</span><span>${pct(a.var)}</span></div><h3>${E(a.nom)}</h3><p>${E(a.desc||'')}</p><div class="more"></div></summary><div class="det">${a.val?`<p><b>Dernier cours :</b> ${E(a.val)} (${E(a.quand)})</p>`:'<p class="mut">Cours non disponible dans ce récap.</p>'}${pf.length&&!nouv.has(type(a))?'<p>Cette catégorie est absente de ta liste.</p>':''}${i.length?i.map(c=>mini(c,a.id)).join(''):'<p>Aucune info importante en ce moment.</p>'}<button class="btn" data-add="${E(a.id)}">Ajouter à mes actifs</button></div></details>`}).join('')||'<p class="card">Aucun actif trouvé.</p>';
 }
 function suivi(){
  $('suivi').innerHTML=D.suivi.map(projet).join('');
  const n=new Date(),t=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
- $('cal').innerHTML=D.calendrier.filter(c=>c.date>=t).map(c=>`<div class="row"><b>${day(c.date,{weekday:'short',day:'numeric',month:'short'})}</b><div>${M(c.titre)}<br><span class="mut">${E(c.actifs)}</span></div></div>`).join('');
+ const jours=x=>Math.round((new Date(x+'T12:00:00')-new Date(t+'T12:00:00'))/864e5),dans=x=>x===0?"Aujourd'hui":x===1?'Demain':`Dans ${x} jours`;
+ const mot=(x,o)=>day(x,o).replace('.','');
+ const ev=D.calendrier.filter(c=>c.date>=t).sort((a,b)=>a.date.localeCompare(b.date));
+ const aMoi=c=>{const l=String(c.actifs).split(',').map(norm);return pf.filter(p=>{const n=norm(p.nom);return l.some(x=>x&&(n===x||n.startsWith(x+' ')))})};
+ $('cal').innerHTML=ev.length?(ev[0].date>t?`<li class="auj"><time>${mot(t,{day:'numeric',month:'short'})}</time><span class="pt"></span><div class="mut">Aujourd'hui</div></li>`:'')+ev.map(c=>{const m=aMoi(c);return `<li class="${c.date===ev[0].date?'pro':''} ${m.length?'moi':''}"><time datetime="${E(c.date)}">${mot(c.date,{weekday:'short'})}<b>${new Date(c.date+'T12:00:00').getDate()}</b>${mot(c.date,{month:'short'})}</time><span class="pt"></span><div class="ev"><p class="dans">${dans(jours(c.date))}</p><p>${M(c.titre)}</p><p class="mut">${E(c.actifs)}</p>${m.length?`<p class="dans">À toi : ${m.map(p=>E(p.nom)).join(', ')}</p>`:''}</div></li>`}).join(''):'<li style="display:block"><p class="card">Aucune date connue pour le moment.</p></li>';
  const juge=(b,v)=>typeof v!=='number'?'<span class="mut">à venir</span>':`${pct(v)} ${(b.sens==='hausse'?v>0:v<0)?'✓':'✗'}`;
  const ok=D.bilan.filter(b=>typeof b.j7==='number'),bon=ok.filter(b=>b.sens==='hausse'?b.j7>0:b.j7<0).length;
  $('score').textContent=ok.length>=10?`Taux de réussite à 7 jours : ${Math.round(bon/ok.length*100)} % (${bon} sur ${ok.length}). Seul le sens est jugé, pas l'ampleur.`:`${ok.length} résultat${ok.length>1?'s':''} à 7 jours pour l'instant${ok.length?`, dont ${bon} juste${bon>1?'s':''}`:''}. Le taux de réussite s'affichera à partir de 10.`;
  $('bilan').innerHTML=D.bilan.slice(-20).reverse().map(b=>`<tr><td>${E(b.actif)}<br><span class="mut">${day(b.date)}</span></td><td class="${k(b.sens)}">${S[k(b.sens)][0]}</td><td>${juge(b,b.j1)}</td><td>${juge(b,b.j7)}</td></tr>`).join('');
 }
-const tout=()=>{jour();porte();dec();suivi();$('code').value=pf.length?JSON.stringify(pf):''};
+const tout=()=>{const h=$('h-sug'),y=h.getBoundingClientRect().top;jour();porte();sugg();dec();suivi();$('code').value=pf.length?JSON.stringify(pf):'';if(!$('v-pf').hidden&&y<innerHeight&&y>-600)scrollBy(0,h.getBoundingClientRect().top-y)};
 let tm;const toast=(t,f)=>{undo=f;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!f;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,6000)};
 const change=(l,t)=>{const av=pf;pf=l;save();tout();toast(t,()=>{pf=av;save();tout()})};
 function ajoute(a){if(mien(a.id))return toast(`${a.nom} est déjà dans ta liste`);change([...pf,{id:a.id,nom:a.nom,groupe:a.groupe}],`${a.nom} ajouté`)}
