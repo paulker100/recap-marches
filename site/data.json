@@ -1,27 +1,27 @@
 {
-  "maj": "2027-01-01T20:50:11+01:00",
+  "maj": "2027-01-02T06:50:15+01:00",
   "ambiance": {
-    "sens": "incertain",
-    "titre": "Tension à Ormuz, Pékin promet de riposter",
-    "texte": "Les Bourses de Paris et de New York sont fermées jusqu'à lundi. L'Iran signale quatre nouveaux pétroliers en feu, et la Chine annonce des contre-mesures après deux lois américaines."
+    "sens": "baisse",
+    "titre": "La guerre reprend en Iran, prudence sur les marchés",
+    "texte": "Les États-Unis et Israël ont lancé des frappes massives dans la nuit, et l'Iran riposte dans le Golfe. Les Bourses sont fermées jusqu'à lundi, mais Bitcoin recule déjà et le pétrole monte hors marché officiel."
   },
   "cartes": [
     {
       "id": "petrole-iran",
-      "date": "2027-01-01",
-      "sens": "incertain",
-      "titre": "Pétrole : quatre nouveaux pétroliers en feu, selon l'Iran",
-      "resume": "L'Iran dit que quatre navires ont heurté des mines près d'Ormuz. Le pétrole, à 90 $ jeudi, pourrait réagir à la reprise des échanges.",
+      "date": "2027-01-02",
+      "sens": "hausse",
+      "titre": "Pétrole : les États-Unis et Israël frappent l'Iran",
+      "resume": "L'Iran riposte contre Israël et plusieurs pays du Golfe. Le pétrole pourrait encore monter à la reprise des échanges.",
       "concernes": [
         {
           "actif": "petrole",
           "nom": "Pétrole (Brent)",
-          "sens": "incertain"
+          "sens": "hausse"
         },
         {
           "actif": "totalenergies",
           "nom": "TotalEnergies",
-          "sens": "incertain"
+          "sens": "hausse"
         },
         {
           "actif": "inde",
@@ -29,95 +29,43 @@
           "sens": "baisse"
         }
       ],
-      "horizon": "Quelques jours",
+      "horizon": "Quelques jours à quelques semaines",
       "confiance": "Moyenne",
-      "prix": "La peur d'une frappe, oui, après le bond de jeudi. Les incidents de vendredi, probablement pas encore",
-      "pourquoi": "Le Brent a clôturé à 90,33 $ jeudi (+7,1 %) et le pétrole américain à 80,87 $ (+5,9 %). Vendredi, les forces iraniennes ont annoncé que quatre pétroliers avaient pris feu après avoir touché des mines : trois à l'est du détroit, un au nord d'une île d'Oman. Ce bilan vient de Téhéran et n'est pas confirmé de source indépendante ; Washington a déjà contesté des annonces iraniennes du même type. Un centre maritime dirigé par les États-Unis compte toutefois au moins 22 navires touchés depuis le 1er décembre. Des explosions ont aussi été signalées dans la nuit à Bandar Abbas et Qeshm ; les États-Unis et l'Iran démentent toute frappe. Trump a dit que rien n'était imminent, sans écarter de nouvelles frappes. Dimanche, Téhéran doit recevoir les ministres du Qatar, de la Turquie, de l'Arabie saoudite, de l'Égypte et du Pakistan, ce qui pourrait apaiser les prix. En Inde, gros importateur, le Nifty 50 a limité sa perte à 0,14 %, à 25 275,50.",
-      "invalide": "Un apaisement après la réunion de dimanche, ou un retour du Brent sous 84,32 $, sa clôture de mercredi, effacerait le bond de jeudi. Une frappe confirmée relancerait au contraire la hausse.",
+      "prix": "En partie : le Brent avait pris 7,1 % jeudi par crainte de frappes, mais le marché officiel n'a pas encore réagi aux attaques",
+      "pourquoi": "Les frappes ont commencé vers 23 h vendredi, heure de Paris. L'armée américaine parle d'opérations de grande envergure contre les Gardiens de la révolution, et Israël de centaines de sites visés. Trump a dit que le guide suprême iranien était ciblé, sans pouvoir dire s'il est mort, et que les frappes dureraient encore longtemps. Téhéran dit avoir répliqué contre Israël, le Koweït, le Qatar, l'Arabie saoudite et les Émirats. Le Brent avait clôturé à 90,33 $ jeudi et le pétrole américain à 80,87 $. Ce week-end, ce dernier montait de près de 8 % chez le courtier IG : c'est une indication, pas un cours officiel. Un baril plus cher peut aider TotalEnergies et peser sur l'Inde, gros importateur.",
+      "invalide": "Un arrêt rapide des frappes, une reprise des discussions, ou un Brent qui repasse sous 84,32 $, sa clôture de mercredi.",
+      "offre": "Aucun dégât sur des installations pétrolières n'était signalé dans les articles consultés : la hausse reflète surtout la peur d'une coupure. Les livraisons du Golfe étaient revenues près de leur niveau d'avant-guerre, mais les stocks mondiaux ne sont pas reconstitués. Avant le conflit, environ 20 % du pétrole mondial passait par Ormuz.",
       "sources": [
+        {
+          "t": "Investing.com (Reuters), pétrole après les frappes",
+          "u": "https://au.investing.com/news/commodities-news/renewed-attacks-on-iran-put-fresh-upward-pressure-on-oil-prices-4860242"
+        },
+        {
+          "t": "Boursorama (AFP), nouveaux bombardements contre l'Iran",
+          "u": "https://www.boursorama.com/actualite-economique/actualites/les-etats-unis-et-israel-lancent-de-nouveaux-bombardements-massifs-contre-l-iran-7eecc3fffaaef98f97d1ec8442596f23"
+        },
+        {
+          "t": "Business Standard (Bloomberg), frappes et riposte",
+          "u": "https://www.business-standard.com/amp/world-news/us-israel-reignite-iran-war-with-wave-of-new-attacks-tehran-retaliates-127010200057_1.html"
+        },
         {
           "t": "Global Oil Shock, clôture du pétrole et navires touchés",
           "u": "https://globaloilshock.com/en/news/brent-crude-price-trump-iran-strikes-red-sea-mines-31-december-2026/"
-        },
-        {
-          "t": "Al Jazeera, direct du 1er janvier",
-          "u": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes"
-        },
-        {
-          "t": "Ommcom News, quatre pétroliers en feu selon l'Iran",
-          "u": "https://ommcomnews.com/world-news/irans-army-irgc-say-four-violating-oil-tankers-caught-fire-in-hormuz-strait/"
-        },
-        {
-          "t": "Euronews, explosions et démentis",
-          "u": "https://www.euronews.com/2027/01/01/mystery-explosions-rock-iran-on-new-years-night-as-trump-accuses-tehran-of-misbehaving"
-        },
-        {
-          "t": "Particle, barils bloqués et réserves américaines",
-          "u": "https://particle.news/story/oil-rises-sharply-after-iran-reports-tanker-fires-in-strait-of-hormuz"
-        },
-        {
-          "t": "HDFC Sky, clôture de la Bourse indienne",
-          "u": "https://hdfcsky.com/news/market-close-report-today-january-1-2027-sensex-nifty-edge-lower-on-first-trading-day-of-2027-as-oil-boils"
-        },
-        {
-          "t": "IBTimes Australia, navires touchés et trafic à Ormuz",
-          "u": "https://www.ibtimes.com.au/iran-claims-more-tankers-hit-strait-hormuz-1882588"
-        }
-      ],
-      "offre": "Côté offre, environ 43 millions de barils iraniens sont bloqués dans le Golfe, selon Kpler. Dans l'autre sens, les réserves américaines de brut ont augmenté de 5 millions de barils en une semaine. La hausse vient donc surtout de la crainte de livraisons bloquées. Environ 406 navires attendaient dans les eaux voisines jeudi matin, pour environ 39 passages par jour du 27 au 30 décembre."
-    },
-    {
-      "id": "coree-puces",
-      "date": "2027-01-01",
-      "sens": "hausse",
-      "titre": "La Corée du Sud vend 3,6 fois plus de puces qu'il y a un an",
-      "resume": "Ses exportations ont atteint un record en décembre grâce à l'IA. C'est un signe de forte demande pour les fabricants de puces.",
-      "concernes": [
-        {
-          "actif": "micron",
-          "nom": "Micron",
-          "sens": "hausse"
-        },
-        {
-          "actif": "nvidia",
-          "nom": "Nvidia",
-          "sens": "hausse"
-        },
-        {
-          "actif": "tsmc",
-          "nom": "TSMC",
-          "sens": "hausse"
-        },
-        {
-          "actif": "taiwan",
-          "nom": "Taïwan (Taiex)",
-          "sens": "hausse"
-        }
-      ],
-      "horizon": "Quelques jours à quelques semaines",
-      "confiance": "Moyenne",
-      "prix": "En partie : la forte demande liée à l'IA est connue, mais le chiffre dépasse la prévision",
-      "pourquoi": "Les exportations coréennes ont atteint 141,3 Md$ en décembre (+103,3 % sur un an), contre +87,9 % attendu. Les puces en représentent plus de la moitié : 74,45 Md$, soit +258,5 %. Les ventes ont progressé de 163 % vers les États-Unis et de 147 % vers la Chine. La Corée étant un grand pays de la mémoire, ce chiffre peut soutenir Micron et, plus largement, le secteur de l'IA. Limites : il décrit le mois passé, la hausse se mesure en valeur et reflète donc aussi des prix plus élevés, et la mémoire chère a déjà freiné les ventes d'écrans et d'appareils sans fil. La loi américaine sur les puces joue en sens inverse.",
-      "invalide": "Un recul des exportations coréennes en janvier, ou des annonces de baisse des dépenses dans les centres de données.",
-      "offre": "Ce sont surtout les constructeurs de serveurs et de centres de données pour l'IA qui achètent, et des clients reconstituent leurs stocks. Cette demande soutient les ventes, mais un restockage peut ralentir une fois terminé.",
-      "sources": [
-        {
-          "t": "Korea Times, exportations de décembre",
-          "u": "https://www.koreatimes.co.kr/economy/20270101/koreas-monthly-exports-hit-1413-bil-in-dec-on-record-chip-sales"
-        },
-        {
-          "t": "Free Malaysia Today, prévision, causes et limites",
-          "u": "https://www.freemalaysiatoday.com/category/business/2027/01/01/south-korea-s-exports-more-than-doubled-in-december-on-ai-boom"
         }
       ]
     },
     {
-      "id": "taux-fed",
-      "date": "2027-01-01",
+      "id": "bourses-iran",
+      "date": "2027-01-02",
       "sens": "baisse",
-      "titre": "Wall Street finit l'année sur quatre baisses de suite",
-      "resume": "Le S&P 500 a perdu 0,9 % jeudi. Les taux américains montent, ce qui rend le crédit plus cher et pèse sur les actions.",
+      "titre": "Bourses : la réouverture de lundi s'annonce tendue",
+      "resume": "Guerre et pétrole cher peuvent peser sur les actions lundi. Wall Street sortait déjà de quatre baisses de suite.",
       "concernes": [
+        {
+          "actif": "cac40",
+          "nom": "CAC 40",
+          "sens": "baisse"
+        },
         {
           "actif": "sp500",
           "nom": "S&P 500",
@@ -134,33 +82,28 @@
           "sens": "baisse"
         },
         {
-          "actif": "cac40",
-          "nom": "CAC 40",
-          "sens": "baisse"
-        },
-        {
           "actif": "or",
           "nom": "Or",
           "sens": "incertain"
         }
       ],
-      "horizon": "Jusqu'à la réunion du 27 janvier",
+      "horizon": "Quelques jours",
       "confiance": "Moyenne",
-      "prix": "En grande partie, une hausse fin janvier est déjà estimée probable à environ 85 %",
-      "pourquoi": "Le S&P 500 a clôturé à 7 265,61 (-0,90 %) et le Nasdaq à 24 493,17 (-0,96 %). Environ 88 % des valeurs du S&P 500 ont baissé, et l'indice recule pour le quatrième mois de suite. Le taux américain à 10 ans est passé de 5,06 % à 5,21 %. Les investisseurs craignent de nouvelles hausses de taux de la Fed, après celles de septembre et de décembre, et le pétrole cher peut raviver l'inflation. Sur l'année, le S&P 500 gagne tout de même 6,1 % et le Nasdaq 5,4 %. Le CAC 40, qui a fini à 8 377,92, pourra réagir lundi à la réouverture. L'or a gagné environ 1,5 % jeudi malgré la hausse des taux.",
-      "invalide": "Un emploi américain faible le 8 janvier ou une inflation en net recul le 13 janvier.",
+      "prix": "Pas encore : Paris et New York sont fermés depuis les frappes",
+      "pourquoi": "Jeudi, avant les frappes, le S&P 500 a clôturé à 7 265,61 (-0,90 %), le Nasdaq à 24 493,17 (-0,96 %) et le CAC 40 à 8 377,92 (-0,32 %). Le taux américain à 10 ans est monté à 5,21 %. Un pétrole plus cher peut raviver l'inflation et pousser la Fed à relever encore ses taux : jeudi, une hausse fin janvier était estimée probable à environ 85 %. L'or est partagé entre deux forces : son rôle de refuge peut le soutenir, des taux élevés peuvent le freiner. Il valait environ 3 578 $ jeudi. Prochains repères : inflation française mardi, inflation de la zone euro mercredi, emploi américain vendredi.",
+      "invalide": "Un apaisement avant lundi, ou des marchés asiatiques stables à l'ouverture. Un emploi américain faible vendredi pourrait aussi calmer les taux.",
       "sources": [
+        {
+          "t": "Boursorama (AFP), nouveaux bombardements contre l'Iran",
+          "u": "https://www.boursorama.com/actualite-economique/actualites/les-etats-unis-et-israel-lancent-de-nouveaux-bombardements-massifs-contre-l-iran-7eecc3fffaaef98f97d1ec8442596f23"
+        },
+        {
+          "t": "Business Standard (Bloomberg), frappes et riposte",
+          "u": "https://www.business-standard.com/amp/world-news/us-israel-reignite-iran-war-with-wave-of-new-attacks-tehran-retaliates-127010200057_1.html"
+        },
         {
           "t": "Santa Maria Times (AP), clôture du 31 décembre",
           "u": "https://santamariatimes.com/ap/business/markets-slide-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent/article_66823e86-240f-4039-a366-39d36ee943ac.html"
-        },
-        {
-          "t": "KuCoin, clôtures américaines et matières premières",
-          "u": "https://kucoin.com/news/flash/2026-year-end-u-s-stock-market-closes-with-four-consecutive-declines-amid-inflation-and-geopolitical-risks"
-        },
-        {
-          "t": "Yahoo Finance (AP), clôture des indices américains",
-          "u": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
         },
         {
           "t": "KuCoin, probabilité de hausse en janvier",
@@ -169,153 +112,98 @@
         {
           "t": "Trading Economics, or",
           "u": "https://tradingeconomics.com/commodity/gold"
+        },
+        {
+          "t": "ABC Bourse, agenda du 4 au 8 janvier",
+          "u": "https://www.abcbourse.com/marches/agenda-du-4-au-8-janvier-l-emploi-americain-en-point-d-orgue_708264"
+        },
+        {
+          "t": "MoneyVox, Bourse de Paris du 31 décembre",
+          "u": "https://www.moneyvox.fr/bourse/actualites/111948/cac-40-en-baisse-ce-qui-est-attendu-en-2027-le-journal-de-la-bourse-du-jeudi-31-decembre-2026"
         }
       ]
     },
     {
-      "id": "puces-micron",
-      "date": "2027-01-01",
+      "id": "btc-iran",
+      "date": "2027-01-02",
       "sens": "baisse",
-      "titre": "Puces et voitures : Pékin promet de riposter aux États-Unis",
-      "resume": "Deux lois américaines visent les puces d'IA vendues à la Chine et les voitures chinoises. Pékin promet une riposte, sans la détailler.",
-      "concernes": [
-        {
-          "actif": "nvidia",
-          "nom": "Nvidia",
-          "sens": "baisse"
-        },
-        {
-          "actif": "micron",
-          "nom": "Micron",
-          "sens": "baisse"
-        },
-        {
-          "actif": "amd",
-          "nom": "AMD",
-          "sens": "baisse"
-        },
-        {
-          "actif": "tsmc",
-          "nom": "TSMC",
-          "sens": "incertain"
-        },
-        {
-          "actif": "mp",
-          "nom": "MP Materials",
-          "sens": "incertain"
-        }
-      ],
-      "horizon": "Jusqu'au 10 janvier au moins",
-      "confiance": "Moyenne",
-      "prix": "En grande partie, les deux lois étaient attendues. Une riposte chinoise forte ne l'est pas",
-      "pourquoi": "La loi sur les puces s'applique ce 1er janvier selon la plupart des sources, au 2 janvier selon Bloomberg. Elle porte les amendes à 1,2 M$ par infraction, contre environ 374 000 $, et prévoit 150 jours pour encadrer les ventes de machines à fabriquer des puces. Une autre loi, signée mercredi par Trump, interdit pour 15 ans l'importation, la fabrication et la vente aux États-Unis de voitures liées à la Chine. Son effet direct paraît limité, car BYD ou NIO n'y vendent pas de voitures particulières. Pékin promet des contre-mesures, sans date ni contenu précis. Jeudi, Micron a perdu 2,61 %, Broadcom 1,74 %, AMD 1,41 % et Nvidia 1,33 % à 134,85 $. Prochain test : le 10 janvier, fin de la pause chinoise sur ses contrôles élargis des terres rares. Une prolongation simple serait un signe d'apaisement, un retard ou des conditions un signe de tension. L'effet direct sur Nvidia pourrait rester limité, car ses prévisions excluent déjà les centres de données chinois.",
-      "invalide": "Une application souple des lois, une riposte chinoise symbolique, ou une prolongation sans condition de la pause sur les terres rares.",
-      "sources": [
-        {
-          "t": "Santa Maria Times (AP), clôture du 31 décembre",
-          "u": "https://santamariatimes.com/ap/business/markets-slide-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent/article_66823e86-240f-4039-a366-39d36ee943ac.html"
-        },
-        {
-          "t": "KuCoin, clôtures américaines et matières premières",
-          "u": "https://kucoin.com/news/flash/2026-year-end-u-s-stock-market-closes-with-four-consecutive-declines-amid-inflation-and-geopolitical-risks"
-        },
-        {
-          "t": "investingLive, échéance du 10 janvier",
-          "u": "https://investinglive.com/stocks/china-vows-chip-law-retaliation-but-january-10-is-the-first-real-rare-earth-test/"
-        },
-        {
-          "t": "Storm Media, conseillers chinois et date de la loi",
-          "u": "https://world.storm.mg/articles/1196227"
-        },
-        {
-          "t": "CBS News, contenu de la loi",
-          "u": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/"
-        },
-        {
-          "t": "Energy News Beat, exposition de Nvidia",
-          "u": "https://energynewsbeat.co/ai/trump-will-not-sign-the-china-chip-bill-but-it-becomes-law-on-january-1-and-nvidia-already-counts-no-china-compute/"
-        },
-        {
-          "t": "ROIC, contenu de la loi et réaction chinoise",
-          "u": "https://www.roic.ai/news/us-chip-export-curbs-set-to-become-law-without-trumps-signature-01-01-2027"
-        },
-        {
-          "t": "ABC News (AP), loi sur les voitures chinoises",
-          "u": "https://abcnews.com/Business/wireStory/trump-signs-bill-banning-chinese-autos-us-15-139280257"
-        },
-        {
-          "t": "Yahoo Finance, contenu de la loi et constructeurs chinois",
-          "u": "https://finance.yahoo.com/markets/stocks/articles/trump-signs-15-u-ban-190649589.html"
-        },
-        {
-          "t": "World Today Journal, riposte promise par Pékin",
-          "u": "https://world-today-journal.com/trump-signs-ban-chinese-vehicles-through-2042-chinas-commerce/"
-        }
-      ]
-    },
-    {
-      "id": "btc-rachats",
-      "date": "2027-01-01",
-      "sens": "incertain",
-      "titre": "Bitcoin reste sous 50 000 $ après son bond effacé",
-      "resume": "Il évolue autour de 49 100 $ vendredi soir, presque stable sur 24 h. Ethereum fait un peu mieux, avec environ +2 %.",
+      "titre": "Bitcoin recule d'environ 5 % après les frappes",
+      "resume": "Il est tombé à 46 500 $ avant de se stabiliser vers 46 800 $. Ethereum et Solana perdent environ 4 %.",
       "concernes": [
         {
           "actif": "btc",
           "nom": "Bitcoin",
-          "sens": "incertain"
+          "sens": "baisse"
         },
         {
           "actif": "eth",
           "nom": "Ethereum",
-          "sens": "incertain"
+          "sens": "baisse"
         },
         {
           "actif": "sol",
           "nom": "Solana",
-          "sens": "incertain"
+          "sens": "baisse"
+        },
+        {
+          "actif": "xrp",
+          "nom": "XRP",
+          "sens": "baisse"
         }
       ],
       "horizon": "Quelques jours",
       "confiance": "Faible",
-      "prix": "Oui, le mouvement est déjà visible dans les cours",
-      "pourquoi": "Bitcoin avait dépassé 51 000 $ jeudi avant de redescendre, avec un plus bas proche de 48 750 $ sur 24 h. La crainte de frappes en Iran, le pétrole plus cher et la hausse des taux américains sont cités pour expliquer ce recul ; ce lien reste une interprétation. Environ 102,5 M$ de paris sur le Bitcoin ont été fermés de force sur les 24 h arrêtées vendredi matin, dont 88 % misaient sur une hausse. Ethereum vaut environ 1 618 $ (+2,3 %). Sur l'ensemble de 2026, le Bitcoin a perdu environ 44 %. Pendant les fêtes, les échanges peuvent être réduits et les mouvements plus brusques.",
-      "invalide": "Un retour durable au-dessus de 51 600 $ relancerait la hausse. Un passage sous 48 200 $ effacerait tout le bond.",
+      "prix": "En grande partie : les cryptos s'échangent le week-end et ont déjà réagi",
+      "pourquoi": "Bitcoin valait encore environ 49 600 $ plus tôt vendredi, et plus de 51 000 $ jeudi. Dans la nuit, il s'affichait vers 46 800 $ (-4,7 % sur 24 h), Ethereum vers 1 523 $ (-4,4 %) et Solana vers 57,30 $ (-4,3 %). Plusieurs médias relient cette chute aux frappes en Iran. Les échanges réduits des fêtes ont pu l'amplifier. Comme les Bourses sont fermées, les cryptos sont parmi les rares actifs à réagir tout de suite, et un rebond rapide reste possible.",
+      "invalide": "Un retour durable au-dessus de 49 600 $ effacerait la chute. Un passage sous 46 500 $ la prolongerait.",
+      "offre": "Environ 465 M$ de paris ont été fermés de force en 24 h, dont près de 400 M$ misaient sur une hausse : ces ventes automatiques ont pu accélérer la baisse. À l'inverse, les fonds cotés Bitcoin américains avaient reçu environ 156 M$ nets sur les quatre dernières séances de 2026, malgré 32 M$ de retraits le 31 décembre.",
       "sources": [
         {
-          "t": "CoinGecko, Bitcoin",
-          "u": "https://www.coingecko.com/en/coins/bitcoin"
+          "t": "GNcrypto, chute du Bitcoin et liquidations",
+          "u": "https://www.gncrypto.news/news/bitcoin-slides-46500-us-israeli-strikes-iran/"
         },
         {
-          "t": "CoinMarketCap, retraits annuels des ETF",
-          "u": "https://coinmarketcap.com/academy/article/bitcoin-etfs-first-year-net-outflows-2026"
+          "t": "Bitcoin.com News, cours après les frappes",
+          "u": "https://news.bitcoin.com/crypto-news/bitcoin-sinks-to-46-5k-as-us-and-israel-strike-iran/"
         },
         {
-          "t": "Finwire, flux des ETF Bitcoin",
-          "u": "https://finwire.io/news/crypto-news/bitcoin-etfs-draw-53m-on-penultimate-trading-day-of-2026"
+          "t": "crypto.news, cours affichés dans la nuit",
+          "u": "https://crypto.news/price/starknet/"
         },
         {
-          "t": "crypto.news, baisse du Bitcoin et liquidations",
-          "u": "https://crypto.news/why-bitcoin-price-down-today-january-1/"
-        },
+          "t": "crypto.news, flux des ETF Bitcoin",
+          "u": "https://crypto.news/bitcoin-price-50000-etf-outflows/"
+        }
+      ]
+    },
+    {
+      "id": "tesla-livraisons",
+      "date": "2027-01-02",
+      "sens": "incertain",
+      "titre": "Tesla : ses ventes de fin d'année sont attendues",
+      "resume": "Les analystes prévoient environ 477 000 voitures livrées. Le chiffre pourrait tomber ce samedi ou lundi.",
+      "concernes": [
         {
-          "t": "KuCoin, flux des ETF le 31 décembre",
-          "u": "https://www.kucoin.com/news/flash/bitcoin-spot-etfs-recorded-32-34m-net-outflow-on-dec-31-2026"
-        },
-        {
-          "t": "CoinGecko, Ethereum",
-          "u": "https://www.coingecko.com/en/coins/ethereum"
-        },
-        {
-          "t": "CoinGecko, Solana",
-          "u": "https://www.coingecko.com/en/coins/solana"
-        },
-        {
-          "t": "The Crypto Desk, bilan 2026 et liquidations",
-          "u": "https://thecryptodesk.substack.com/p/the-crypto-desk-friday-01-january"
+          "actif": "tesla",
+          "nom": "Tesla",
+          "sens": "incertain"
         }
       ],
-      "offre": "Les fonds cotés Bitcoin américains ont perdu environ 32 M$ le 31 décembre, après avoir reçu environ 53 M$ la veille. Les vendeurs l'ont aussi emporté sur l'ensemble de 2026, avec environ 7,3 Md$ de retraits nets."
+      "horizon": "Lundi, à la réouverture de New York",
+      "confiance": "Faible",
+      "prix": "La prévision moyenne, oui. Un écart important, non",
+      "pourquoi": "La prévision de 477 000 véhicules, compilée par Visible Alpha, serait supérieure d'environ 14 % aux 418 227 du 4e trimestre 2025, mais sous le record de 497 099 du 3e trimestre 2025. Les estimations des banques vont d'environ 482 500 (Piper Sandler) à 510 000 (Goldman Sachs). Tesla n'avait pas confirmé de date fin décembre : samedi 2 janvier est déduit de ses habitudes. Son concurrent chinois BYD a vendu 483 860 véhicules en décembre (+15,1 % sur un an), mais ses ventes de 2026 stagnent à environ 4,6 millions. L'action Tesla avait fini à 389,99 $ jeudi, et le contexte de guerre peut brouiller sa réaction.",
+      "invalide": "Cette carte tombe dès la publication : un chiffre nettement au-dessus de 477 000 serait plutôt favorable, nettement en dessous plutôt défavorable.",
+      "sources": [
+        {
+          "t": "Admiral Markets, prévisions de livraisons",
+          "u": "https://admiralmarkets.com/analytics/traders-blog/tesla-q4-2026-deliveries"
+        },
+        {
+          "t": "Investing.com (Reuters), ventes de BYD",
+          "u": "https://ca.investing.com/news/stock-market-news/byd-posts-weakest-sales-growth-in-six-years-as-competition-intensifies-5033971"
+        }
+      ]
     }
   ],
   "suivi": [
@@ -325,7 +213,7 @@
       "maj": "2027-01-01",
       "titre": "Loi américaine sur l'export de puces",
       "note": "Votée par les deux chambres, elle devient loi sans la signature de Trump. Licences refusées pour les puces d'IA avancées vers la Chine ; le H200 de Nvidia reste exportable. Amendes portées à 1,2 M$ par infraction, et 150 jours pour encadrer les machines à fabriquer des puces. Pékin promet des contre-mesures, sans détail à ce stade.",
-      "prochaine": "Entrée en vigueur ce 1er janvier selon AP (2 janvier selon Bloomberg), puis réponse de Pékin",
+      "prochaine": "Réponse de Pékin, sans date connue (entrée en vigueur au 1er janvier selon AP, au 2 janvier selon Bloomberg)",
       "concernes": [
         {
           "actif": "nvidia",
@@ -491,9 +379,9 @@
     {
       "id": "s-starknet",
       "etape": 1,
-      "maj": "2027-01-01",
+      "maj": "2027-01-02",
       "titre": "Starknet prévoit sa propre blockchain, minée avec Bitcoin",
-      "note": "Petite crypto : environ 633 M$ de capitalisation, pour un cours d'environ 0,078 $ vendredi matin. Le projet a annoncé le 29 décembre quitter Ethereum pour sa propre chaîne, après un vote consultatif de 150 votes seulement (94 % pour). Son dirigeant a présenté le 1er janvier des protections : délais de transfert réglables et surveillance facultative. Risques : hausse déjà très forte, liquidité limitée, règles de signature non finalisées, aucun audit du code trouvé.",
+      "note": "Petite crypto : environ 614 M$ de capitalisation, pour un cours d'environ 0,075 $ dans la nuit de vendredi à samedi. Le projet a annoncé le 29 décembre quitter Ethereum pour sa propre chaîne, après un vote consultatif de 150 votes seulement (94 % pour). Son dirigeant a présenté le 1er janvier des protections : délais de transfert réglables et surveillance facultative. Risques : hausse déjà très forte, liquidité limitée, règles de signature non finalisées, aucun audit du code trouvé.",
       "prochaine": "Mi-janvier, réseau de test public ; 15 janvier, déblocage d'environ 127 M de jetons ; lancement visé au 1er trimestre 2027",
       "concernes": [
         {
@@ -526,6 +414,10 @@
         {
           "t": "crypto.news, sécurité et calendrier de Starknet",
           "u": "https://crypto.news/starknet-l1-quantum-ai-security-measures/"
+        },
+        {
+          "t": "crypto.news, cours et capitalisation de Starknet",
+          "u": "https://crypto.news/price/starknet/"
         }
       ]
     },
@@ -651,12 +543,12 @@
   "calendrier": [
     {
       "date": "2027-01-02",
-      "titre": "Livraisons de Tesla au 4e trimestre, date attendue (prévision moyenne : 481 871 véhicules)",
+      "titre": "Livraisons de Tesla au 4e trimestre, date probable mais non confirmée, sinon lundi (prévision : environ 477 000 véhicules)",
       "actifs": "Tesla"
     },
     {
       "date": "2027-01-03",
-      "titre": "Réunion à Téhéran avec les ministres de cinq pays de la région",
+      "titre": "Réunion à Téhéran avec cinq pays de la région, prévue avant les frappes, maintien non confirmé",
       "actifs": "Pétrole, TotalEnergies"
     },
     {
@@ -666,8 +558,8 @@
     },
     {
       "date": "2027-01-05",
-      "titre": "Activité industrielle américaine (ISM) et offres d'emploi (16 h)",
-      "actifs": "S&P 500, Nasdaq"
+      "titre": "Inflation française (8 h 45), puis industrie (ISM) et offres d'emploi américaines (16 h)",
+      "actifs": "CAC 40, S&P 500, Nasdaq"
     },
     {
       "date": "2027-01-06",
@@ -858,64 +750,62 @@
       "id": "btc",
       "nom": "Bitcoin",
       "groupe": "Crypto",
-      "val": "49 107,16 $",
-      "var": -0.4,
-      "quand": "1er janv., en soirée"
+      "val": "46 808 $",
+      "var": -4.72,
+      "quand": "2 janv., dans la nuit"
     },
     {
       "id": "eth",
       "nom": "Ethereum",
       "groupe": "Crypto",
-      "val": "1 617,66 $",
-      "var": 2.3,
-      "quand": "1er janv., vers 19 h 10"
+      "val": "1 522,94 $",
+      "var": -4.42,
+      "quand": "2 janv., dans la nuit"
     },
     {
       "id": "sol",
       "nom": "Solana",
       "groupe": "Crypto",
-      "val": "60,72 $",
-      "var": -2.0,
-      "quand": "1er janv., vers 13 h 40"
+      "val": "57,31 $",
+      "var": -4.32,
+      "quand": "2 janv., dans la nuit"
     },
     {
       "id": "strk",
       "nom": "Starknet",
       "groupe": "Crypto",
-      "val": "0,0777 $",
-      "var": -3.6,
-      "quand": "1er janv., vers 9 h 20"
+      "val": "0,0753 $",
+      "var": -2.74,
+      "quand": "2 janv., dans la nuit"
     },
     {
       "id": "xrp",
       "nom": "XRP",
       "groupe": "Crypto",
-      "val": "0,7519 $",
-      "var": -0.9,
-      "quand": "1er janv., vers 14 h 50"
+      "val": "0,7171 $",
+      "var": -3.08,
+      "quand": "2 janv., dans la nuit"
     },
     {
       "id": "bnb",
       "nom": "BNB",
       "groupe": "Crypto",
-      "val": "461,66 $",
-      "var": -1.3,
-      "quand": "1er janv., vers 16 h 40"
+      "val": "445,71 $",
+      "var": -3.68,
+      "quand": "2 janv., dans la nuit"
     },
     {
       "id": "bch",
       "nom": "Bitcoin Cash",
-      "groupe": "Crypto",
-      "val": "182,82 $",
-      "var": -2.3,
-      "quand": "1er janv., vers 16 h"
+      "groupe": "Crypto"
     },
     {
       "id": "link",
       "nom": "Chainlink",
       "groupe": "Crypto",
-      "val": "7,55 $",
-      "quand": "1er janv., vers 14 h 30"
+      "val": "7,08 $",
+      "quand": "2 janv., dans la nuit",
+      "var": -4.11
     },
     {
       "id": "or",
@@ -1209,6 +1099,33 @@
       "actif": "Nasdaq Composite",
       "sens": "baisse",
       "ref": "24 493,17",
+      "j1": null,
+      "j7": null
+    },
+    {
+      "id": "frappes-petrole",
+      "date": "2027-01-02",
+      "actif": "Pétrole (Brent)",
+      "sens": "hausse",
+      "ref": "90,33 $",
+      "j1": null,
+      "j7": null
+    },
+    {
+      "id": "frappes-cac",
+      "date": "2027-01-02",
+      "actif": "CAC 40",
+      "sens": "baisse",
+      "ref": "8 377,92",
+      "j1": null,
+      "j7": null
+    },
+    {
+      "id": "frappes-btc",
+      "date": "2027-01-02",
+      "actif": "Bitcoin",
+      "sens": "baisse",
+      "ref": "46 808 $",
       "j1": null,
       "j7": null
     }
